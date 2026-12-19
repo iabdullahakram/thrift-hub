@@ -1,0 +1,6 @@
+{
+  "name": "@thrift-hub/catalog-ai-svc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module"
+}

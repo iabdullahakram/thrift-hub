@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches
+.next/
+out/
+dist/
+.turbo/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+
+# Docker bind-mount data
+docker-data/
+docker-volumes/
+volumes/
+
+# Operating system files
+.DS_Store
