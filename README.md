@@ -18,8 +18,9 @@ thrift-hub/
 │   └── shared-types/
 ├── infra/
 │   ├── docker/               # Local PostgreSQL and Redis
-│   ├── k8s/
-│   └── terraform/
+│   ├── k8s/                  # Kubernetes reference manifests
+│   └── terraform/            # Azure infrastructure
+├── .github/workflows/        # CI and Azure image publishing
 ├── package.json
 ├── pnpm-workspace.yaml
 └── turbo.json
@@ -33,10 +34,16 @@ Install dependencies:
 pnpm install
 ```
 
-Start local infrastructure:
+Start local PostgreSQL and Redis with Docker Compose:
 
 ```bash
 docker compose -f infra/docker/docker-compose.yml up -d
+```
+
+Stop the local infrastructure:
+
+```bash
+docker compose -f infra/docker/docker-compose.yml down
 ```
 
 Start the web app:
@@ -45,6 +52,18 @@ Start the web app:
 pnpm --filter web dev
 ```
 
+## Azure infrastructure
+
+Terraform provisions the Azure resource group, Azure Container Registry, Container Apps environment, and PostgreSQL Flexible Server. Set `TF_VAR_postgres_admin_password` to a secure password before planning; do not commit credentials.
+
+```bash
+cd infra/terraform
+terraform init
+terraform plan
+```
+
+The Azure image-publishing workflow also requires the GitHub repository variable `ACR_NAME`, secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID`, and an Azure federated identity with the `AcrPush` role on the registry.
+
 ## Live deployment
 
-Vercel URL: _Add the live deployment URL here._
+Vercel preview: [Add the live Vercel preview URL here](https://your-project.vercel.app)
