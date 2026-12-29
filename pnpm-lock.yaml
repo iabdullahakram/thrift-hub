@@ -240,15 +240,7 @@ importers:
 
   packages/shared-types: {}
 
-  services/api-gateway: {}
-
-  services/catalog-ai-svc: {}
-
-  services/identity-kyc-svc: {}
-
-  services/order-escrow-svc: {}
-
-  services/realtime-tracking-svc: {}
+  services/api: {}
 
 packages:
 

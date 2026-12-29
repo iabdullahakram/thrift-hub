@@ -1,0 +1,72 @@
+.seller-cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-hairline);
+  background: #efede8;
+}
+
+.seller-cta-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  background: var(--color-ink);
+  color: var(--color-linen);
+}
+
+.seller-cta .eyebrow {
+  font-size: 9px;
+}
+
+.seller-cta h2 {
+  margin: 5px 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.seller-cta p:last-child {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+
+.button-dark {
+  background: var(--color-ink);
+  color: white;
+}
+
+.button-dark:hover {
+  background: var(--color-cobalt);
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 24px;
+  color: var(--color-ink-muted);
+  font-size: 10px;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-wordmark {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer-wordmark span {
+  color: var(--color-cobalt);
+}

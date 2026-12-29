@@ -1,0 +1,7 @@
+{
+  "name": "@thrift-hub/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reserved modular marketplace API; implementation pending."
+}

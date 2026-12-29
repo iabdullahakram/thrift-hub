@@ -26,3 +26,19 @@ volumes/
 
 # Operating system files
 .DS_Store
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+# Terraform local plans and secret variable values
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example

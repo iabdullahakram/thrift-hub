@@ -1,0 +1,55 @@
+# Technology and dependency plan
+
+[Project hub](../README.md) · [Folder structure](folder-structure.md)
+
+## Verified installed frontend
+
+| Technology | Version | Purpose |
+| --- | --- | --- |
+| Next.js | 16.5.3 | App Router |
+| React / React DOM | 19.3.1 | Component rendering |
+| TypeScript | 5.9.3 | Type safety |
+| Tailwind CSS | 4.3.3 | Styling |
+| Tailwind PostCSS / Turbopack | 4.3.5 / 4.3.3 | Build integration |
+| Phosphor React | 2.1.10 | Consistent icons |
+| Framer Motion | 15.0.3 | Transitions and layout motion |
+| PostCSS | 8.5.35 | CSS processing |
+| ESLint | 10.17.0 | Static checks |
+| pnpm | 12.30.1 | Workspaces and lockfile |
+| Turbo | ^2.11.17 (manifest) | Task orchestration |
+
+Node locally: 26.14.0; CI targets 22. Align on a supported LTS in a separate tested upgrade. Do not upgrade installed versions during structural refactors.
+
+## Proposed libraries — install at the relevant milestone
+
+| Area | Preferred candidate | Why |
+| --- | --- | --- |
+| Accessible UI primitives | [Radix](https://www.radix-ui.com/primitives), selective shadcn/ui | Dialog, tabs, menus; not a second design system |
+| Motion | Existing Framer Motion + CSS; [Motion guidance](https://motion.dev/docs/react-motion-config) | Purposeful hover/press/layout transitions and reduced motion |
+| Forms and validation | React Hook Form + Zod | Form state and schema validation |
+| API data | Native fetch first; TanStack Query when needed | Caching and server state, not duplicate global state |
+| 3D viewer | [Google model-viewer](https://modelviewer.dev/) | GLB, orbit camera, poster and lazy load |
+| GLB optimization | [glTF Transform](https://gltf-transform.dev/) | Compress mesh/textures after benchmark |
+| API | [Fastify](https://fastify.dev/docs/latest/), TypeScript | Modular routes, JSON Schema, OpenAPI |
+| Database/auth/storage | [Supabase JS](https://supabase.com/docs) + PostgreSQL/pgvector | Auth, RLS, media and vector search |
+| Python worker | Python, Pydantic, HTTPX, Pytest; provider SDK only as needed | Async jobs/validation, provider adapter |
+| AI generation | TripoSR/TRELLIS candidates | Choose only after model benchmark |
+| Visual search | CLIP-compatible encoder + pgvector | Evaluate on own catalog |
+| Tests | Vitest, Testing Library, [Playwright](https://playwright.dev/docs/intro), pytest | Unit, integration, E2E |
+| Observability | Structured logs, OpenTelemetry, Sentry if free quota permits | Diagnose failures and usage |
+
+## Animation decisions
+
+- CSS for opacity/transform hover, focus and press; Motion for shared layout, drawers, modals and presence.
+- Prefer 120–180 ms controls, 200–300 ms overlays; respect `prefers-reduced-motion`. Measure before adding another animation package.
+- Evaluate LazyMotion with the installed library/API before adopting; no GSAP or other duplicate motion library unless a measured need arises.
+- Lazy-load heavy 3D assets, never block checkout with decorative effects.
+
+## Upgrade checklist
+
+1. Check official release notes, peer dependencies and licenses; verify free quotas.
+2. Upgrade a single compatible dependency group on a branch; commit regenerated lockfile.
+3. Run TypeScript, lint, production build and feature tests before merging.
+4. Update this table with resolved versions and actual results.
+
+No new dependencies installed in the restructuring phase. Proposed libraries are not yet selected/version-pinned or implemented.

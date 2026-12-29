@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 — Workspace organization
+- Extracted homepage and navbar components, mock data, types and styles into feature/layout files.
+- Consolidated placeholder services into API and AI-worker workspaces; reserved database and test directories.
+- Moved legacy Azure/Kubernetes templates to inactive examples; local Compose bound to loopback.
+- Added folder guide, stack plan, root coding rules and visual README. No dependencies upgraded or cloud resources provisioned.
+
 [Back to project hub](README.md)
 
 ## 2026-12-29 — Requirements baseline

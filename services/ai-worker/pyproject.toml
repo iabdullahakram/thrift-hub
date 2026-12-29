@@ -1,0 +1,6 @@
+[project]
+name = "thrift-hub-ai-worker"
+version = "0.1.0"
+description = "Reserved asynchronous AI worker for 3D reconstruction and visual search"
+requires-python = ">=3.11"
+dependencies = []

@@ -1,10 +1,12 @@
 {
   "name": "thrift-hub",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Thrift Hub academic marketplace monorepo",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +22,6 @@
   "type": "module",
   "devDependencies": {
     "turbo": "^2.11.17"
-  }
+  },
+  "private": true
 }

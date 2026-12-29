@@ -1,0 +1,8 @@
+@media (prefers-reduced-motion: reduce) {
+  .drop-card,
+  .button-primary,
+  .button-secondary,
+  .button-dark {
+    transition: none;
+  }
+}

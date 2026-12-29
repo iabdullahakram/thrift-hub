@@ -1,12 +1,12 @@
-import { Navbar } from "@/components/navbar";
-import StorySections from "../components/StorySections";
+import { Navbar } from "@/components/layout/navigation";
+import { HomeContent } from "@/features/home/components/home-content";
 
 export default function Home() {
   return (
     <>
       <Navbar />
       <main>
-        <StorySections />
+        <HomeContent />
       </main>
     </>
   );

@@ -1,7 +1,27 @@
-# Thrift Hub web workspace
+# Web workspace
 
-[Back to project hub](../../README.md)
+[Project hub](../../README.md) · [Folder guide](../../docs/folder-structure.md) · [Design](../../docs/design.md) · [Tech stack](../../docs/tech-stack.md)
 
-Existing Next.js App Router frontend prototype. Run from repository root: `pnpm install --frozen-lockfile`, then `pnpm --filter web dev`. Build: `pnpm --filter web build`; lint: `pnpm --filter web lint`.
+**Existing frontend prototype** — homepage, navigation, search suggestions and demo 2D/3D toggle. Real product/checkout/AI routes remain pending.
 
-Current UI: homepage, navbar, mega menu, static search suggestions. Product, cart, seller and help routes are not yet implemented. Existing typography: Plus Jakarta Sans, Inter, Noto Nastaliq Urdu. See [root project hub](../../README.md), [design direction](../../docs/design.md), [requirements](../../docs/requirements.md) and [coding guidance](AGENTS.md). No new dependencies or code changes in this documentation phase.
+```text
+src/
+├── app/
+├── components/layout/navigation/
+├── features/home/components/
+├── features/home/data/
+├── features/home/styles/
+└── features/home/types/
+```
+
+From the repository root:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter web dev
+pnpm --filter web lint
+pnpm --filter web exec tsc --noEmit
+pnpm --filter web build
+```
+
+Read [AGENTS.md](AGENTS.md) before changes. Future feature directories are reserved, not implemented. One meaningful component per file; reusable UI goes in `components/ui`.

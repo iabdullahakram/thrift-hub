@@ -1,63 +1,115 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="Thrift Hub: Shop new, discover pre-loved, explore in 3D" width="100%">
+<img src="docs/assets/hero.svg" alt="Thrift Hub — Shop new, discover pre-loved, explore in 3D" width="100%">
 
-[![Status](https://img.shields.io/badge/status-development-7955ED)](docs/requirements.md)
-[![Next.js](https://img.shields.io/badge/Next.js-16.5.3-18181B?logo=nextdotjs)](apps/web/README.md)
-[![Azure](https://img.shields.io/badge/Azure-planned-0078D4)](docs/deployment.md)
-[![Payments](https://img.shields.io/badge/payments-sandbox-83DDE0)](docs/requirements.md)
+[![Development](https://img.shields.io/badge/status-development-7955ED)](docs/requirements.md) [![Next.js](https://img.shields.io/badge/Next.js-16.5.3-18181B?logo=nextdotjs)](docs/tech-stack.md) [![CI](https://github.com/iabdullahakram/thrift-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/iabdullahakram/thrift-hub/actions/workflows/ci.yml) [![Sandbox](https://img.shields.io/badge/payments-sandbox-83DDE0)](docs/requirements.md)
 
-**An academic hybrid marketplace with AI-assisted product visualization.**
+**An academic multi-vendor marketplace for new and pre-loved products, with AI-powered 3D product visualization.**
 
-[Website](https://thrifthub-two.vercel.app) · [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Design](docs/design.md)
-
+[Prototype](https://thrifthub-two.vercel.app) · [Academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/view) · [Architecture](docs/architecture.md) · [Folder guide](docs/folder-structure.md)
 </div>
 
-## The experience
+> [!IMPORTANT]
+> Development-stage prototype. The homepage and navigation exist; marketplace, AI generation, checkout and cloud services are not implemented yet. Payments will be sandbox only.
 
-| Shop new | Shop pre-loved | Explore in 3D |
+## Experience
+
+| 🛍️ Shop new | ♻️ Shop pre-loved | 🧊 Explore in 3D |
 | :--- | :--- | :--- |
-| Multi-unit stock and variants | Unique items and condition evidence | Optional interactive models, original photos always available |
-
-## How it works
+| Stock and variants | Condition and defect evidence | Original photos + optional interactive model |
 
 ```mermaid
 flowchart LR
- A["Seller photos"] --> B["AI generation job"]
- B --> C["Review and optimize GLB"]
- C --> D["Product listing"]
- D --> E["Original 2D photos"]
- D --> F["Optional 3D viewer"]
+  A[Seller photos] --> B[AI job] --> C[Optimized GLB] --> D{Seller review}
+  D -->|Approved| E[2D + 3D listing]
+  D -->|Failed or rejected| F[Original 2D photos]
+  classDef ai fill:#7955ED,color:white,stroke:#7955ED
+  classDef photo fill:#83DDE0,color:#18181B,stroke:#83DDE0
+  class B,C ai
+  class A,E,F photo
 ```
 
+## Workspace
+
+![Workspace map — implemented frontend and reserved modules](docs/assets/workspace-map.svg)
+
+| Workspace | Status |
+| --- | --- |
+| [`apps/web`](apps/web/README.md) | Existing frontend, reorganized by feature |
+| [`services/api`](services/api/README.md) | Modular API scaffold |
+| [`services/ai-worker`](services/ai-worker/README.md) | Python worker scaffold |
+| [`packages/shared-types`](packages/shared-types/README.md) | Shared contracts scaffold |
+| [`database`](database/README.md) | Supabase migration/seed workspace |
+| [`infra`](infra/README.md) | Local Compose + inactive cloud scaffolding |
+
+## Stack at a glance
+
+| Layer | Installed / selected | Next step |
+| --- | --- | --- |
+| Web | Next.js 16.5.3 · React 19.3.1 · TypeScript 5.9.3 | Build features |
+| UI | Tailwind 4.3.3 · Phosphor 2.1.10 · Framer Motion 15.0.3 | Approved design system |
+| API | TypeScript workspace | Fastify candidate; not installed |
+| AI | Python workspace | GLB pipeline, viewer, visual search experiments |
+| Data | Supabase PostgreSQL approved | Schema + migrations, Auth/Storage |
+| DevOps | pnpm 12.30.1 · Turbo · GitHub Actions · Docker | Azure/Terraform pending |
+
+[Full dependency and library plan →](docs/tech-stack.md)
+
+## Local development
+
+```mermaid
+flowchart LR
+  A[Clone] --> B[Install locked dependencies] --> C[Run web] --> D[Open localhost]
+  classDef accent fill:#D5EF83,color:#18181B,stroke:#D5EF83
+  class B,D accent
+```
+
+Prerequisites: Git, Node.js (CI uses 22; local verification used 26.14.0), pnpm 12.30.1. Docker is optional for the local database.
+
+```bash
+git clone https://github.com/iabdullahakram/thrift-hub.git
+cd thrift-hub
+pnpm install --frozen-lockfile
+pnpm --filter web dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+| Check | Command |
+| --- | --- |
+| Type-check | `pnpm --filter web exec tsc --noEmit` |
+| Lint | `pnpm --filter web lint` |
+| Production build | `pnpm --filter web build` |
+| Optional local DB | `docker compose -f infra/docker/compose.yml up -d` |
+
 > [!NOTE]
-> This is the planned workflow, not a screenshot or completed implementation. AI-generated surfaces are approximations.
+> No API or AI-worker start command yet. Terraform roots are placeholders and the old cloud deployment workflow is inactive. Do not provision resources until approved.
 
 ## Documentation hub
 
-- [Academic FYP report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/edit)
-- [GitHub repository](https://github.com/iabdullahakram/thrift-hub)
-- [Vercel deployment](https://thrifthub-two.vercel.app) (access and runtime not verified)
-- [Vercel project dashboard](https://vercel.com/abdullah-chaudharys-projects/thrifthub)
-- [Requirements](docs/requirements.md)
-- [Architecture and database](docs/architecture.md)
-- [AI research](docs/ai-research.md)
-- [Design direction](docs/design.md)
-- [Deployment and DevOps](docs/deployment.md)
-- [Testing](docs/testing.md)
-- [Decision register](docs/adr/0001-baseline.md)
-- [Web workspace](apps/web/README.md)
-- [Web coding guidance](apps/web/AGENTS.md)
-- [Changelog](CHANGELOG.md)
+| Read | What you will find |
+| --- | --- |
+| [Academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/view) | Living university report (Google sharing settings determine access) |
+| [Requirements](docs/requirements.md) | FR-01–FR-20 and acceptance targets |
+| [Folder structure](docs/folder-structure.md) | Naming and where to add each file |
+| [Architecture](docs/architecture.md) | Target system, data boundaries |
+| [Tech stack](docs/tech-stack.md) | Verified versions and planned dependencies |
+| [AI research](docs/ai-research.md) | 3D generation and visual search |
+| [Design](docs/design.md) | Proposed palette and interaction direction |
+| [Deployment](docs/deployment.md) | Portable infra, Git and CI |
+| [Testing](docs/testing.md) | Evidence plan |
+| [ADR 0001](docs/adr/0001-baseline.md) · [ADR 0002](docs/adr/0002-workspace-structure.md) | Decisions |
+| [Agent rules](AGENTS.md) · [Web rules](apps/web/AGENTS.md) | Coding conventions |
+| [Changelog](CHANGELOG.md) | Development milestones |
 
-## Status (29 December 2026)
-Homepage, responsive navigation and static search prototype exist. Backend service folders and infrastructure templates are scaffolding. No verified full-stack marketplace, AI generation, payment or load-test results yet.
-
-## Existing stack
-Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3, Phosphor 2.1.10, Framer Motion 15.0.3, pnpm 12.30.1. Local Node 26.14.0; CI and service containers use Node 22 (alignment pending).
-
-## Local development (existing frontend)
-Run `pnpm install --frozen-lockfile`, then `pnpm --filter web dev`. Optional local PostgreSQL/Redis: `docker compose -f infra/docker/docker-compose.yml up -d`. Do not expose local database ports publicly. No production credentials in Git.
+**Project links:** [GitHub](https://github.com/iabdullahakram/thrift-hub) · [Vercel dashboard](https://vercel.com/abdullah-chaudharys-projects/thrifthub) · [CI runs](https://github.com/iabdullahakram/thrift-hub/actions)
 
 ## Roadmap
-Requirements and 3D feasibility → design approval → modular API and database → listing/3D pipeline → commerce → trust and search → deployment/testing → final report. See linked documentation for scope and acceptance criteria.
+
+- [x] Requirements baseline and documentation
+- [x] Workspace organization
+- [ ] 3D feasibility benchmark
+- [ ] Figma design and approval
+- [ ] Core API, catalog and data model
+- [ ] Seller studio, 3D, commerce and trust
+- [ ] Visual search, cloud deployment, testing and submission
