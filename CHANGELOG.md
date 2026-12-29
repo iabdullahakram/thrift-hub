@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 — Free 3D provider smoke test
+- Tested anonymous hosted generation using a public chair sample; no provider returned a GLB. Documented observed errors, free-account retest and cost contingency. No paid calls, dependencies or application code changed.
+
 ## 2026-12-30 — Workspace organization
 - Extracted homepage and navbar components, mock data, types and styles into feature/layout files.
 - Consolidated placeholder services into API and AI-worker workspaces; reserved database and test directories.

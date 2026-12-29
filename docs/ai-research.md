@@ -20,4 +20,36 @@ Core workflow: original photos → validate/preprocess → asynchronous reconstr
 
 Candidates: [TripoSR](https://github.com/VAST-AI-Research/TripoSR), [TRELLIS.2](https://github.com/microsoft/TRELLIS.2), [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d), [Meshroom](https://github.com/alicevision/Meshroom). Check licenses, export support, GPU needs and quotas before choosing. [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu) and Azure student GPU eligibility require validation. Local Intel HD 620 is not a CUDA GPU. [model-viewer](https://modelviewer.dev/) and [glTF Transform](https://gltf-transform.dev/) are viewer/optimization candidates.
 
-Proposed experiment: 15–20 products across shoes, bags, furniture, electronics and clothing; record generation latency, success rate, geometry/texture fidelity, visible-defect preservation, file size, mobile rendering and actual cost. No benchmark results yet. Visual search: evaluate image embeddings and pgvector retrieval. No paid AI calls without approval; deterministic bargaining avoids token dependence.
+Proposed experiment: 15–20 products across shoes, bags, furniture, electronics and clothing; record generation latency, success rate, geometry/texture fidelity, visible-defect preservation, file size, mobile rendering and actual cost. Full quality benchmark not run; see smoke-test observations below. Visual search: evaluate image embeddings and pgvector retrieval. No paid AI calls without approval; deterministic bargaining avoids token dependence.
+
+## Free-provider smoke test — 2026-12-30
+
+![Status: incomplete](https://img.shields.io/badge/generation-not_yet_verified-F48DA9) ![Cost: zero](https://img.shields.io/badge/out_of_pocket-PKR_0-D5EF83)
+
+**Method:** Anonymous HTTP/Gradio requests from the Ubuntu development device. Same public Stable Fast 3D chair example (`chair1.png`, 512 × 512 RGBA; SHA-256 `2503c12a74419d91a4c6c9f1affc48fee6e2b8b9091956ca6211e91ada57b5bf`). No real listing images or credentials. No Azure resources, paid calls or dependency changes.
+
+| Provider | Observed access | Generation result |
+| :--- | :--- | :--- |
+| [Stable Fast 3D](https://huggingface.co/spaces/stabilityai/stable-fast-3d) | HTTP 200 config; preprocessing succeeded in same-session queue retry | No GLB; unspecified server error on both attempts |
+| [TRELLIS.2](https://huggingface.co/spaces/microsoft/TRELLIS.2) | HTTP 200 upload and preprocessing; 512 resolution | No GLB; unspecified server error after submission |
+| [Hunyuan3D 2.0](https://huggingface.co/spaces/tencent/Hunyuan3D-2) | HTTP 200 upload and job submission | No GLB; unspecified server error after ~62 s end to end |
+| [TripoSR](https://huggingface.co/spaces/stabilityai/TripoSR) | HTTP 503 on config | Could not submit |
+
+**Interpretation:** Successful HTTP submission is not evidence of reconstruction quality. The precise failure cause was not returned. Hugging Face [ZeroGPU usage limits](https://huggingface.co/docs/hub/spaces-zerogpu) list 2 GPU minutes for anonymous usage and 5 for signed-in free accounts; quotas and queue availability may change. Public demos are not reliable production endpoints. TRELLIS.2's demo requests a 240-second GPU allocation, making anonymous access particularly constrained. The next experiment is an authenticated free-account run; interactive [Colab](https://research.google.com/colaboratory/faq.html) is an additional research-only GPU route, not a persistent backend. Verify commercial terms before public deployment, especially for [Hunyuan's regional license](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE).
+
+### Cost contingency (not approved for purchase)
+
+| Candidate | Published generation price | Approx. PKR at 278.22/USD |
+| :--- | :--- | :--- |
+| [fal TRELLIS](https://fal.ai/models/fal-ai/trellis) | $0.02 | 6 |
+| [fal TRELLIS.2](https://fal.ai/models/fal-ai/trellis-2) (1024p) | $0.30 | 83 |
+| [Tripo H3.1](https://developers.tripo3d.ai/en/pricing) (textured) | $0.30 | 83 |
+
+Prices checked 2026-12-30; estimates exclude taxes, FX charges, retries and minimum prepaid credit purchases. Student target PKR 0; fallback maximum PKR 8,000 only after explicit approval. No paid provider selected. [Exchange rate reference](https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-29-December-2026.pdf).
+
+### Next evidence required
+
+- [ ] Authenticate using a free account; run SF3D and TRELLIS.2 with the same sample.
+- [ ] Export and structurally validate a real GLB; measure queue + end-to-end latency, bytes, textures and triangles.
+- [ ] Compare representative owned product photos against reference views; score shape, appearance and visible defect fidelity.
+- [ ] Select a provider only after measuring quality, latency, repeatability and actual cost.
