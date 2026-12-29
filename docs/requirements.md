@@ -1,0 +1,28 @@
+# Requirements baseline — 2026-12-29
+
+Approved: equal hybrid marketplace; AI-generated 3D core; optional 2D/3D; Next.js with modular backend and separate AI worker; Azure with Docker/Terraform portability; Supabase PostgreSQL/free-tier storage; condition reports and smart bargaining; advanced visual search; sandbox payments only.
+
+| ID | Requirement | Acceptance target |
+|---|---|---|
+| FR-01 | Authentication | Users can register/login; role checks enforced server-side |
+| FR-02 | Hybrid marketplace | New and pre-loved sections have equal visibility |
+| FR-03 | Catalog | Category, variant, price and condition filters work |
+| FR-04 | Sellers | Seller profile, onboarding and storefront |
+| FR-05 | Listing studio | Authorized sellers create and edit listings with original photos |
+| FR-06 | Condition | Measurements and defect evidence visible |
+| FR-07 | Reconstruction | Async generation job, retry and seller review |
+| FR-08 | Viewer | Photos remain available; approved GLB rotates/zooms/resets |
+| FR-09 | Inventory | Unique and multi-unit stock; no overselling |
+| FR-10 | Discovery | Search, filters, wishlist and collections |
+| FR-11 | Visual search | Image similarity results evaluated on test set |
+| FR-12 | Bargaining | Server enforces seller floor and offer expiry |
+| FR-13 | Cart | Stock and price revalidated |
+| FR-14 | Checkout | Sandbox success/failure, idempotent order creation |
+| FR-15 | Orders | Buyer/seller order history and status transitions |
+| FR-16 | Reputation | Reviews restricted to eligible completed orders |
+| FR-17 | Disputes | Evidence and admin resolution |
+| FR-18 | Admin | Role-restricted moderation and audit |
+| FR-19 | AI governance | Quotas, status, failure and cost monitoring |
+| FR-20 | Analytics | Seller/admin metrics from actual records |
+
+Detailed acceptance criteria are proposed, not tested. Legacy KYC, GPS, regional languages, escrow details and other unapproved scope revisions remain pending review. No real funds or real identity documents required for demo. See [academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/edit).

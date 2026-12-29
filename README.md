@@ -1,69 +1,31 @@
 # Thrift Hub
 
-Thrift Hub is a pnpm monorepo for a thrift marketplace, with a Next.js web app, backend services, shared types, and local infrastructure.
+AI-powered hybrid multi-vendor marketplace for new and pre-loved products, with optional 2D/3D product inspection. Academic prototype; sandbox payments only.
 
-## Repository structure
+## Project hub
+- [Academic FYP report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/edit)
+- [GitHub repository](https://github.com/iabdullahakram/thrift-hub)
+- [Vercel deployment](https://thrifthub-two.vercel.app) (access and runtime not verified)
+- [Vercel project dashboard](https://vercel.com/abdullah-chaudharys-projects/thrifthub)
+- [Requirements](docs/requirements.md)
+- [Architecture and database](docs/architecture.md)
+- [AI research](docs/ai-research.md)
+- [Design direction](docs/design.md)
+- [Deployment and DevOps](docs/deployment.md)
+- [Testing](docs/testing.md)
+- [Decision register](docs/adr/0001-baseline.md)
+- [Web workspace](apps/web/README.md)
+- [Web coding guidance](apps/web/AGENTS.md)
+- [Changelog](CHANGELOG.md)
 
-```text
-thrift-hub/
-├── apps/
-│   └── web/                  # Next.js storefront
-├── services/
-│   ├── api-gateway/
-│   ├── identity-kyc-svc/
-│   ├── catalog-ai-svc/
-│   ├── order-escrow-svc/
-│   └── realtime-tracking-svc/
-├── packages/
-│   └── shared-types/
-├── infra/
-│   ├── docker/               # Local PostgreSQL and Redis
-│   ├── k8s/                  # Kubernetes reference manifests
-│   └── terraform/            # Azure infrastructure
-├── .github/workflows/        # CI and Azure image publishing
-├── package.json
-├── pnpm-workspace.yaml
-└── turbo.json
-```
+## Status (29 December 2026)
+Homepage, responsive navigation and static search prototype exist. Backend service folders and infrastructure templates are scaffolding. No verified full-stack marketplace, AI generation, payment or load-test results yet.
 
-## Local startup
+## Existing stack
+Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3, Phosphor 2.1.10, Framer Motion 15.0.3, pnpm 12.30.1. Local Node 26.14.0; CI and service containers use Node 22 (alignment pending).
 
-Install dependencies:
+## Local development (existing frontend)
+Run `pnpm install --frozen-lockfile`, then `pnpm --filter web dev`. Optional local PostgreSQL/Redis: `docker compose -f infra/docker/docker-compose.yml up -d`. Do not expose local database ports publicly. No production credentials in Git.
 
-```bash
-pnpm install
-```
-
-Start local PostgreSQL and Redis with Docker Compose:
-
-```bash
-docker compose -f infra/docker/docker-compose.yml up -d
-```
-
-Stop the local infrastructure:
-
-```bash
-docker compose -f infra/docker/docker-compose.yml down
-```
-
-Start the web app:
-
-```bash
-pnpm --filter web dev
-```
-
-## Azure infrastructure
-
-Terraform provisions the Azure resource group, Azure Container Registry, Container Apps environment, and PostgreSQL Flexible Server. Set `TF_VAR_postgres_admin_password` to a secure password before planning; do not commit credentials.
-
-```bash
-cd infra/terraform
-terraform init
-terraform plan
-```
-
-The Azure image-publishing workflow also requires the GitHub repository variable `ACR_NAME`, secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID`, and an Azure federated identity with the `AcrPush` role on the registry.
-
-## Live deployment
-
-Vercel preview: [Add the live Vercel preview URL here](https://your-project.vercel.app)
+## Roadmap
+Requirements and 3D feasibility → design approval → modular API and database → listing/3D pipeline → commerce → trust and search → deployment/testing → final report. See linked documentation for scope and acceptance criteria.
