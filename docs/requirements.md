@@ -1,5 +1,23 @@
 # Requirements baseline — 2026-12-29
 
+[Project hub](../README.md) · [Requirements](requirements.md) · [Design](design.md)
+
+## Product domains
+
+```mermaid
+flowchart TD
+ H["Thrift Hub"] --> B["Buyer"]
+ H --> S["Seller"]
+ H --> A["Admin"]
+ B --> C["Discover / inspect / checkout"]
+ S --> D["List / generate 3D / fulfill"]
+ A --> E["Moderate / audit / resolve"]
+```
+
+> **Status:** proposed design / requirements; not verified implementation.
+
+## Details
+
 Approved: equal hybrid marketplace; AI-generated 3D core; optional 2D/3D; Next.js with modular backend and separate AI worker; Azure with Docker/Terraform portability; Supabase PostgreSQL/free-tier storage; condition reports and smart bargaining; advanced visual search; sandbox payments only.
 
 | ID | Requirement | Acceptance target |
