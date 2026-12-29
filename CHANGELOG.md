@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 — Authenticated free 3D proof of concept
+- Verified a free Stable Fast 3D GLB export (873,560 bytes); recorded live TRELLIS.2 duration restriction and follow-up benchmark requirements. No subscription or production code changes.
+
 ## 2026-12-30 — Free 3D provider smoke test
 - Tested anonymous hosted generation using a public chair sample; no provider returned a GLB. Documented observed errors, free-account retest and cost contingency. No paid calls, dependencies or application code changed.
 
