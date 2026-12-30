@@ -6,7 +6,7 @@
 
 **An academic multi-vendor marketplace for new and pre-loved products, with AI-powered 3D product visualization.**
 
-[Prototype](https://thrifthub-two.vercel.app) · [Academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/view) · [Architecture](docs/architecture.md) · [Folder guide](docs/folder-structure.md)
+[Prototype](https://thrifthub-two.vercel.app) · [Academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/view) · [Figma UI/UX draft](https://www.figma.com/design/Jsxt4kR1EvNfP20tQ2J1lw) · [Architecture](docs/architecture.md) · [Folder guide](docs/folder-structure.md)
 </div>
 
 > [!IMPORTANT]
@@ -95,7 +95,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | [Architecture](docs/architecture.md) | Target system, data boundaries |
 | [Tech stack](docs/tech-stack.md) | Verified versions and planned dependencies |
 | [AI research](docs/ai-research.md) | 3D generation and visual search |
-| [Design](docs/design.md) | Proposed palette and interaction direction |
+| [Design](docs/design.md) | Experience map, AI viewer and proposed design direction |
+| [Design system & Figma](docs/design-system.md) | Review-ready visual concept, tokens, responsive layouts and motion rules |
 | [Deployment](docs/deployment.md) | Portable infra, Git and CI |
 | [Testing](docs/testing.md) | Evidence plan |
 | [ADR 0001](docs/adr/0001-baseline.md) · [ADR 0002](docs/adr/0002-workspace-structure.md) | Decisions |

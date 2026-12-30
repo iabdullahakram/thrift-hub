@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 — UI/UX research and Figma review draft
+- Created 38 editable desktop, mobile and tablet Figma frames and local design foundations; added research-backed design tokens, accessibility, responsive and motion rules. Native prototype wiring pending due to free-plan MCP limit; design approval and production implementation remain pending.
+
 ## 2026-12-30 — Free 3D alternative and viewer validation
 - Generated an InstantMesh headphone GLB at zero spend; both research assets passed Khronos validation with zero errors and rendered/rotated in an isolated model-viewer lab. Added storage budgets and design guardrails; production code unchanged.
 
