@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 — Free 3D alternative and viewer validation
+- Generated an InstantMesh headphone GLB at zero spend; both research assets passed Khronos validation with zero errors and rendered/rotated in an isolated model-viewer lab. Added storage budgets and design guardrails; production code unchanged.
+
 ## 2026-12-30 — Authenticated free 3D proof of concept
 - Verified a free Stable Fast 3D GLB export (873,560 bytes); recorded live TRELLIS.2 duration restriction and follow-up benchmark requirements. No subscription or production code changes.
 
