@@ -16,8 +16,7 @@ export function TrustSection() {
           Trust is part of <em>the find.</em>
         </h2>
         <p className="trust-intro">
-          Thoughtful tools at every step, so the only surprise is how much you
-          love it.
+          Planned marketplace tools for clearer condition details, offers and test payments.
         </p>
       </div>
       <div className="trust-steps">
@@ -33,7 +32,7 @@ export function TrustSection() {
           weight="duotone"
         />
         <span className="ps-1 pe-1">
-          Payment is released only after the handover is confirmed.
+          Sandbox payment and handover features are planned, not live.
         </span>
         <ClockCountdown aria-hidden="true" size={16} weight="regular" />
       </div>

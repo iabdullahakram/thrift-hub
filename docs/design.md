@@ -14,19 +14,23 @@ flowchart LR
  D --> C["Checkout"]
 ```
 
-> **Status:** editable Figma v0.1 created for review (23 desktop, 14 mobile and 1 tablet frame). Native prototype wiring pending; design not yet approved or implemented. See [design system](design-system.md).
+> **Status:** Earlier Figma v0.1 is a historical draft; the marketplace 2.0 color and typography foundation was approved on 2027-01-02. Native prototype wiring remains blocked by the Starter integration limit. The revised editorial homepage is implemented locally. Remaining marketplace screens and native Figma handoff are pending.
 
-## Proposed palette
+## Approved commercial foundation
 
-![Proposed creative palette](assets/palette.svg)
+![Marketplace 2.0 palette](assets/palette.svg)
 
-## Details
+Forest, cream, lime, coral and ink; Space Grotesk headings, Manrope UI and Noto Nastaliq Urdu. See [design system and semantic tokens](design-system.md). Maintain equal prominence for new and pre-loved products, purposeful micro-interactions, original product imagery and optional 3D inspection. Use existing Phosphor and Framer Motion. No new routes or AI/commerce implementation in this phase.
 
-User references: Aevon (editorial photography and serif headlines), Ropero (fashion compositions), Beauty (bright bento layout and oversized sans-serif type), Mixaco (playful stickers and contrasting color blocks). These are inspiration, not templates to copy. Equal prominence for Shop New and Shop Pre-loved; 3D is a clear product-level optional interaction.
+## Implemented homepage — Phase 4 (2027-01-02)
 
-Proposed tokens: electric violet #7955ED, aqua #83DDE0, coral pink #F48DA9, acid lime #D5EF83, cream #FAFAF7, ink #18181B. Validate WCAG contrast before approval; use ink on light accents and accessible text/button variants. Proposed Figma type pairing: Plus Jakarta Sans for UI and DM Serif Display for editorial headings. Deep violet #5431C5 for primary controls; use semantic roles and contrast-tested pairs. See the [design-system review](design-system.md). Phosphor as single icon family; consistent weights, labeled controls, original SVG illustrations and restrained stickers. Motion: 120–180ms controls, 200–300ms overlays, purposeful feedback, reduced-motion support; avoid heavy animation in checkout. Responsive grid, keyboard navigation, loading/error/empty states and lazy-loaded 3D assets.
+- Editorial split hero with original generated concept product photographs, equal new/pre-loved collection tiles, and a filterable four-item sample showcase.
+- Shared sample catalog powers search and category discovery; search results reset the filter and move keyboard focus to the selected card. Empty categories are explicitly empty, not broken links. Shopping bag opens an honest empty preview.
+- Product lab offers photo and 3D-concept modes; the latter is a labeled photo simulation, not a mesh. Buyer/seller guides, planned trust features, seller CTA and footer are in-page destinations.
+- Nonmodal welcome tour highlights six real sections, offers Back/Next/Finish and dismissal, remembers completion in local storage, supports replay, and does not block normal shopping.
+- Reused six generated JPEGs from the earlier local Marketplace 2.0 design deliverable. These are illustrative, not inventory or real condition evidence. Images are local and use Next Image sizing; hero image preloaded, below-fold images lazy by default.
 
-Screens: homepage, new/pre-loved catalogs, search, product 2D/3D, seller storefront, wishlist, cart/checkout, orders, seller studio/dashboard, admin/moderation. Figma design system and screen approval precede production code. Canva for presentation and visual concepts. A first visual concept and responsive screen set now exist; user approval is still required. The prototype wiring attempt was blocked by Figma Starter MCP rate limits. No paid plan or AI credits used.
+See [design system](design-system.md) for interaction specifications and [testing](testing.md) for the observed browser checks. Final production inventory and all marketplace operations are separate work.
 
 ## 3D experience constraints from research
 
@@ -40,3 +44,9 @@ Screens: homepage, new/pre-loved catalogs, search, product 2D/3D, seller storefr
 | Keep 2D usable if low memory, slow network, WebGL failure or reduced-motion settings. | Record provider/version, input hash, generated asset, review decision and error details. |
 
 These are design acceptance constraints, not approved visual mockups or implemented functionality.
+
+## Phase 5 — Marketplace discovery and product inspection
+
+Buyer journey: Discover → Explore (shareable query/filter URL) → Product detail → visit-only saved finds or demo bag. The shared header exposes catalog, guide and seller links, category previews, search and bag at every route. On mobile, a scrollable category rail, always-visible search and modal navigation/filter drawers replace the desktop mega panel.
+
+The catalog uses a forest editorial banner, cream filter surface, lime active controls and photography-first cards; the detail page pairs an immersive image panel with clear price, sample seller, action feedback and condition/specification report. The optional headphone 3D mode is explicitly a photo simulation, not a generated mesh. No sample seller, condition or stock is verified.

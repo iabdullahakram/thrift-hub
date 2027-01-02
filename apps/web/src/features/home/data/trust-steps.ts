@@ -4,25 +4,25 @@ export const trustSteps = [
     number: "01",
     title: "AI Condition & Flaw Pins",
     description:
-      "See the wear, zoom the details, and know exactly what you’re getting.",
+      "A planned condition report will help you inspect wear alongside original photos.",
     icon: Scan,
-    accent: "step-blue",
+    accent: "step-brand",
   },
   {
     number: "02",
     title: "Guardrailed Bargaining",
     description:
-      "Make a fair offer with clear limits. No awkward back-and-forth.",
+      "A planned offer flow will support fair, transparent negotiations.",
     icon: Handshake,
-    accent: "step-ochre",
+    accent: "step-accent-strong",
   },
   {
     number: "03",
-    title: "48h Escrow & QR Handover",
+    title: "Sandbox Escrow & Handover",
     description:
-      "Your payment stays protected until your item is safely in hand.",
+      "Explore a planned test-payment flow with handover confirmation.",
     icon: ShieldCheck,
-    accent: "step-pine",
+    accent: "step-success",
   },
 ];
 

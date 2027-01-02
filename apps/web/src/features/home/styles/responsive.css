@@ -1,332 +1,78 @@
-@media (max-width: 900px) {
-  .hero-section {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-    gap: 28px;
-  }
-
-  .hero-art {
-    min-height: 400px;
-  }
-
-  .drop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .experience-section {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  }
+@media (max-width: 1050px) {
+  .hero-section { gap: 24px; }
+  .hero-copy h1 { font-size: clamp(3rem, 6.6vw, 5rem); }
+  .hero-actions .ui-button { min-height: 48px; padding-inline: 14px; }
+  .collection-tile { min-height: 185px; }
 }
-
+@media (max-width: 900px) {
+  .story-shell { width: calc(100% - 36px); }
+  .hero-section { grid-template-columns: minmax(0,1fr); padding-block: 34px 40px; }
+  .hero-copy h1 { font-size: clamp(3.7rem, 8.5vw, 6rem); }
+  .hero-photo-large { min-height: 370px; }
+  .hero-side { grid-template-rows: 1.1fr .9fr; }
+  .hero-editorial-link strong { font-size: 2.7rem; }
+  .drop-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .experience-section { grid-template-columns: minmax(0,1fr) minmax(0,.85fr); gap: 20px; }
+  .experience-copy h2 { font-size: clamp(2rem,5vw,3rem); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 640px) {
-  .story-shell {
-    width: calc(100% - 32px);
-  }
-
-  .hero-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-block: 38px 48px;
-  }
-
-  .hero-copy h1 {
-    margin-block: 17px 13px;
-    font-size: clamp(38px, 11vw, 48px);
-    line-height: 1.04;
-  }
-
-  .hero-intro {
-    font-size: 13px;
-    line-height: 1.65;
-  }
-
-  .hero-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 20px;
-  }
-
-  .button-primary,
-  .button-secondary {
-    min-height: 44px;
-    padding-inline: 10px;
-    font-size: 11px;
-  }
-
-  .hero-proof {
-    gap: 8px;
-    margin-top: 17px;
-  }
-
-  .proof-caption {
-    font-size: 10px;
-  }
-
-  .hero-art {
-    min-height: 330px;
-  }
-
-  .hero-art-topline {
-    inset: 14px 14px auto;
-    font-size: 8px;
-  }
-
-  .hero-art-caption {
-    bottom: 15px;
-    left: 14px;
-  }
-
-  .floating-score {
-    top: 31%;
-    right: 3%;
-    padding: 8px;
-  }
-
-  .floating-location {
-    right: 3%;
-    bottom: 17%;
-    padding: 7px 8px;
-  }
-
-  .hero-visual-note {
-    font-size: 7px;
-  }
-
-  .hero-index {
-    display: none;
-  }
-
-  .drops-section,
-  .trust-section {
-    padding-block: 42px 48px;
-  }
-
-  .section-heading {
-    align-items: start;
-    margin-bottom: 18px;
-  }
-
-  .section-heading h2,
-  .trust-heading h2 {
-    font-size: 35px;
-  }
-
-  .section-heading .text-link {
-    max-width: 110px;
-    font-size: 10px;
-  }
-
-  .drop-grid {
-    gap: 9px;
-  }
-
-  .product-art {
-    aspect-ratio: 0.82;
-  }
-
-  .product-illustration svg {
-    width: 70px;
-    height: 70px;
-  }
-
-  .product-tag {
-    top: 7px;
-    left: 7px;
-    padding: 5px;
-    font-size: 7px;
-  }
-
-  .save-item {
-    top: 6px;
-    right: 6px;
-    width: 26px;
-    height: 26px;
-  }
-
-  .mode-pill,
-  .condition-pill {
-    bottom: 7px;
-    gap: 3px;
-    padding: 5px;
-    font-size: 7px;
-  }
-
-  .product-details {
-    padding: 10px 9px;
-  }
-
-  .product-title-row {
-    align-items: start;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .product-title-row h3 {
-    font-size: 11px;
-  }
-
-  .product-price {
-    font-size: 11px;
-  }
-
-  .seller-row {
-    margin-top: 9px;
-    font-size: 8px;
-  }
-
-  .drops-footnote {
-    align-items: flex-start;
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
-  .trust-section {
-    margin-inline: -16px;
-    padding-inline: 16px;
-  }
-
-  .trust-heading {
-    margin-bottom: 22px;
-    text-align: left;
-  }
-
-  .trust-heading .eyebrow {
-    justify-content: flex-start;
-  }
-
-  .trust-intro {
-    font-size: 12px;
-  }
-
-  .trust-steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .trust-step {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    column-gap: 13px;
-    padding: 16px;
-  }
-
-  .trust-step + .trust-step {
-    border-top: 1px solid var(--color-hairline);
-    border-left: 0;
-  }
-
-  .step-topline {
-    grid-row: span 2;
-    align-self: start;
-    padding-top: 5px;
-  }
-
-  .step-line {
-    display: none;
-  }
-
-  .step-icon {
-    grid-column: 2;
-    grid-row: 1;
-    width: 36px;
-    height: 36px;
-    margin: 0;
-  }
-
-  .step-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .trust-step h3 {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 9px 0 4px;
-    font-size: 14px;
-  }
-
-  .trust-step p {
-    grid-column: 2;
-    font-size: 11px;
-  }
-
-  .escrow-note {
-    align-items: flex-start;
-    justify-content: flex-start;
-    font-size: 10px;
-    line-height: 1.5;
-    text-align: left;
-  }
-
-  .experience-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    margin-block: 42px;
-    padding: 23px 16px 16px;
-  }
-
-  .experience-copy h2 {
-    font-size: 35px;
-  }
-
-  .experience-toggle {
-    width: 100%;
-  }
-
-  .experience-toggle button {
-    flex: 1;
-    padding-inline: 6px;
-    font-size: 9px;
-  }
-
-  .experience-preview {
-    min-height: 285px;
-  }
-
-  .preview-object svg {
-    width: 130px;
-  }
-
-  .pin-one {
-    left: 5%;
-  }
-
-  .pin-two {
-    right: 4%;
-  }
-
-  .seller-cta {
-    grid-template-columns: auto 1fr;
-    gap: 13px;
-    padding: 17px;
-  }
-
-  .seller-cta-mark {
-    width: 40px;
-    height: 40px;
-  }
-
-  .seller-cta h2 {
-    font-size: 18px;
-  }
-
-  .seller-cta p:last-child {
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
-  .seller-cta .button-dark {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
-  .site-footer {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 10px;
-    padding-block: 19px;
-  }
-
-  .site-footer > span {
-    grid-row: 2;
-  }
+  .story-shell { width: calc(100% - 28px); }
+  .story-shell section { scroll-margin-top: 1rem; }
+  .story-shell h2 { font-size: clamp(1.9rem, 7.4vw, 2.85rem); }
+  .hero-section { gap: 26px; padding-block: 27px 35px; }
+  .hero-copy h1 { font-size: clamp(3.05rem, 12vw, 4.65rem); margin-block: 15px; }
+  .hero-intro { font-size: .9375rem; }
+  .hero-actions { gap: 8px; margin-top: 20px; }
+  .hero-actions .ui-button { flex: 1; min-height: 47px; padding-inline: 9px; font-size: .75rem; }
+  .hero-note { font-size: .6875rem; margin-top: 16px; }
+  .hero-visual { grid-template-columns: 1.2fr .8fr; gap: 6px; }
+  .hero-side { gap: 6px; }
+  .hero-photo-large { min-height: clamp(240px, 65vw, 330px); }
+  .hero-photo-small { min-height: 100px; }
+  .hero-editorial-link { padding: 12px; gap: 5px; }
+  .hero-editorial-link > span:first-child { font-size: .56rem; }
+  .hero-editorial-link strong { font-size: clamp(1.1rem, 5vw, 2rem); }
+  .hero-editorial-arrow { width: 33px; height: 33px; }
+  .hero-editorial-arrow svg { width: 18px; }
+  .hero-photo-label { min-height: 40px; font-size: .6875rem; padding: 6px; gap: 4px; inset-inline: 6px; inset-block-end: 6px; }
+  .hero-photo-label > svg { width: 14px; }
+  .hero-photo-arrow { width: 34px; height: 34px; inset-block-end: 6px; inset-inline-end: 6px; }
+  .hero-image-caption { font-size: .6rem; }
+  .section-heading { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 17px; }
+  .section-heading > p { font-size: .8125rem; }
+  .collection-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .collection-tile { min-height: 165px; }
+  .collection-copy { padding: 16px; }
+  .collection-copy > strong { font-size: 1.75rem; }
+  .filter-row { flex-wrap: wrap; gap: 7px; }
+  .drop-grid { gap: 10px; }
+  .product-art { aspect-ratio: .94; }
+  .product-tag { font-size: .625rem; inset-inline-start: 6px; inset-block-start: 8px; padding: 5px 7px; }
+  .save-item { inset-inline-end: 6px; inset-block-start: 6px; }
+  .product-details { padding: 12px 10px 13px; }
+  .product-title-row { align-items: start; flex-direction: column; gap: 4px; }
+  .product-details h3 { font-size: .9375rem; }
+  .experience-section { grid-template-columns: minmax(0,1fr); padding: 18px; }
+  .experience-copy { grid-row: 1; }
+  .experience-copy h2 { font-size: 2.65rem; }
+  .experience-preview { aspect-ratio: 1.12; }
+  .guide-section, .seller-cta { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .guide-list { margin-top: 20px; }
+  .guide-item button { font-size: .9375rem; gap: 9px; padding: 12px; }
+  .guide-panel p { padding-inline-start: 65px; padding-inline-end: 14px; }
+  .trust-steps { grid-template-columns: minmax(0,1fr); }
+  .trust-step { padding: 19px; }
+  .seller-image { min-height: 225px; }
+  .site-footer { padding: 34px 14px 74px; }
+  .footer-inner { gap: 24px 16px; }
+  .footer-intro { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; }
+  .home-tour { inset-inline-end: 10px; inset-block-end: 10px; }
+  .tour-panel { width: min(345px, calc(100vw - 20px)); }
+}
+@media (max-width: 359px) {
+  .drop-grid { grid-template-columns: minmax(0,1fr); }
+  .product-art { aspect-ratio: 1.18; }
+  .hero-photo-label { font-size: .625rem; }
 }

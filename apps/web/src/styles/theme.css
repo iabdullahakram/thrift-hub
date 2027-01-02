@@ -1,0 +1,28 @@
+/* Thrift Hub marketplace 2.0 — semantic Tailwind v4 tokens. */
+@theme static {
+  --color-canvas: #F6F0E5;
+  --color-surface: #EFE7D9;
+  --color-border: #D6CDBE;
+  --color-ink: #20221F;
+  --color-muted: #555D54;
+  --color-brand: #173E32;
+  --color-brand-hover: #102E25;
+  --color-highlight: #C8F36B;
+  --color-accent: #FF694A;
+  --color-accent-strong: #A13928;
+  --color-success: #246344;
+  --color-on-brand: #FFFFFF;
+  --color-panel-dark: #102E25;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+  --ease-marketplace: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --motion-fast: 120ms;
+  --motion-control: 180ms;
+  --motion-overlay: 240ms;
+  --motion-reveal: 320ms;
+}

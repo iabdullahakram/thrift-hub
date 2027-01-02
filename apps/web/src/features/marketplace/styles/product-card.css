@@ -1,0 +1,18 @@
+.drop-card { overflow: hidden; background: color-mix(in srgb, var(--color-canvas) 78%, white); }
+.product-art { position: relative; aspect-ratio: 1.06; overflow: hidden; isolation: isolate; background: var(--color-surface); }
+.product-image { transition: transform var(--motion-reveal) var(--ease-marketplace); }
+.product-tag { position: absolute; inset-block-start: 13px; inset-inline-start: 13px; z-index: 1; font-size: .6875rem; padding: 6px 10px; border-radius: 999px; }
+.save-item { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; z-index: 2; }
+.product-lab-link { position: absolute; inset-block-end: 10px; inset-inline-start: 10px; display: flex; align-items: center; gap: 6px; background: var(--color-canvas); color: var(--color-brand); border-radius: 5px; font-size: .6875rem; font-weight: 700; padding: 8px; transition: background var(--motion-control); }
+.product-lab-link:hover { background: var(--color-highlight); }
+.product-details { padding: 15px 14px 17px; }
+.product-kind { color: var(--color-muted); font-size: .6875rem; font-weight: 650; }
+.product-details h3 { margin: 7px 0 10px; color: var(--color-brand); font-size: clamp(.95rem, 1.4vw, 1.15rem); font-weight: 700; line-height: 1.25; }
+.product-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.product-price { font-weight: 800; font-size: .875rem; white-space: nowrap; }
+.product-price small { font-size: .625rem; color: var(--color-muted); }
+.seller-name { color: var(--color-muted); font-size: .6875rem; }
+
+.product-photo-link{position:absolute;inset:0;display:block}.product-photo-link img{object-fit:cover}.product-details h3 a:hover{text-decoration:underline;text-underline-offset:3px}.product-photo-link:focus-visible{outline-offset:-4px}.drop-card:focus-within{border-color:var(--color-brand)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.drop-card:hover .product-image{transform:scale(1.035)}}
+@media(max-width:640px){.product-details{padding:10px}.product-tag{font-size:.6rem;inset-block-start:7px;inset-inline-start:7px;padding:4px 7px}.save-item{inset-block-start:6px;inset-inline-end:6px}.product-details h3{font-size:1rem}.product-price{font-size:.8rem}}

@@ -1,42 +1,29 @@
 "use client";
 
-import { Question, Plus } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
+import { ArrowUpRight, Compass, Heart, House, Question, Storefront, X } from "@phosphor-icons/react";
 import Link from "next/link";
-import { GlobalSearch } from "./global-search";
+import { Dialog } from "@/components/ui/dialog";
+import { IconButton } from "@/components/ui/icon-button";
+import { MEGA_CATEGORIES } from "./data/categories";
+import { ICON_MAP } from "./data/category-icons";
 
-export function MobileDrawer({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileOpen: React.Dispatch<React.SetStateAction<boolean>> }) {
+export function MobileDrawer({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileOpen: Dispatch<SetStateAction<boolean>> }) {
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1150px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [setMobileOpen]);
+  const close = () => setMobileOpen(false);
   return (
-    <AnimatePresence>
-      {mobileOpen && (
-        <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="overflow-hidden border-t border-hairline bg-linen px-4 py-3 md:hidden"
-        >
-          <GlobalSearch />
-          <div className="mt-3 flex items-center gap-2">
-            <Link
-              href="/sell"
-              onClick={() => setMobileOpen(false)}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-ink py-2 text-xs font-semibold text-linen"
-            >
-              <Plus size={14} weight="bold" />
-              List an Item
-            </Link>
-            <Link
-              href="/help"
-              onClick={() => setMobileOpen(false)}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-hairline bg-paper py-2 text-xs font-semibold text-ink"
-            >
-              <Question size={14} weight="duotone" />
-              Help Center
-            </Link>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <Dialog id="mobile-menu" open={mobileOpen} onOpenChange={setMobileOpen} placement="drawer" labelledBy="mobile-menu-title">
+      <div className="catalog-drawer-top"><h2 id="mobile-menu-title">Explore Thrift Hub</h2><IconButton aria-label="Close menu" onClick={close}><X size={20} aria-hidden="true" /></IconButton></div>
+      <div className="drawer-main-links">
+        {[{href:"/",label:"Discover",icon:House},{href:"/explore",label:"Explore all finds",icon:Compass},{href:"/explore?saved=1",label:"Saved finds",icon:Heart},{href:"/#guides",label:"Guides",icon:Question},{href:"/#sell",label:"Start selling",icon:Storefront}].map(({href,label,icon:Icon}) => <Link href={href} key={href} onClick={close}><Icon size={23} weight="duotone" aria-hidden="true" />{label}<ArrowUpRight size={17} aria-hidden="true" /></Link>)}
+      </div>
+      <h3 className="drawer-category-title">Shop by category</h3>
+      <div className="drawer-category-grid">{MEGA_CATEGORIES.slice(1).map((category) => { const Icon = ICON_MAP[category.iconName]; return <Link href={category.href} key={category.id} onClick={close}><Icon size={22} weight="duotone" aria-hidden="true" />{category.label}</Link>; })}</div>
+    </Dialog>
   );
 }

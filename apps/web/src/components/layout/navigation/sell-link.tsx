@@ -1,17 +1,6 @@
-"use client";
-
-import { Plus } from "@phosphor-icons/react";
 import Link from "next/link";
-
+import { Plus, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 
 export function SellLink() {
-  return (
-    <Link
-      href="/sell"
-      className="hidden cursor-pointer items-center gap-1 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-linen transition-all hover:bg-cobalt active:scale-[0.98] lg:flex"
-    >
-      <Plus size={14} weight="bold" />
-      <span>List an item</span>
-    </Link>
-  );
+  return <Link href="/#sell" className="nav-sell ui-button" data-variant="highlight"><Plus size={18} aria-hidden="true" /> Sell an item <ArrowUpRight size={16} data-motion="directional" aria-hidden="true" /></Link>;
 }

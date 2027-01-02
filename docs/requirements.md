@@ -44,3 +44,16 @@ Approved: equal hybrid marketplace; AI-generated 3D core; optional 2D/3D; Next.j
 | FR-20 | Analytics | Seller/admin metrics from actual records |
 
 Detailed acceptance criteria are proposed, not tested. Legacy KYC, GPS, regional languages, escrow details and other unapproved scope revisions remain pending review. No real funds or real identity documents required for demo. See [academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/edit).
+
+## Phase 5 frontend progress — 2027-01-02
+
+| Requirement | Local prototype status | Remaining |
+|---|---|---|
+| FR-02 | Four new and four pre-loved samples | Live inventory and equal visibility review |
+| FR-03 | Category, collection/condition, max-price and sorting | Variants, live API and pagination |
+| FR-06 | Illustrative condition notes and specs | Seller measurements and defect evidence |
+| FR-08 | Photo, crop, zoom and labeled 3D concept | Actual GLB viewer and seller approval |
+| FR-10 | Text search, URL filters, visit-only saves | Account-backed wishlist and live data |
+| FR-13 | Visit-only demo bag and subtotal | Server stock/price validation |
+
+No requirement is fully accepted as a production implementation on this evidence alone.

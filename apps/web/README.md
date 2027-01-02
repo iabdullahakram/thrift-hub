@@ -25,3 +25,11 @@ pnpm --filter web build
 ```
 
 Read [AGENTS.md](AGENTS.md) before changes. Future feature directories are reserved, not implemented. One meaningful component per file; reusable UI goes in `components/ui`.
+
+## Marketplace routes (Phase 5)
+
+- `/` — discovery, guided tour and sample collection.
+- `/explore` — eight sample listings with search, URL filters and sorting.
+- `/product/[id]` — product details, photo inspection, condition notes, related products, visit-only saved and bag actions.
+
+Run `pnpm --filter web dev` from the repository root. Build first, then run `bash apps/web/tests/marketplace-smoke.sh` and `bash apps/web/tests/homepage-smoke.sh` from the root for local production Chrome smoke tests. Sample data and the 3D photo simulation are not connected to live services.

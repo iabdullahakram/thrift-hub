@@ -1,32 +1,31 @@
 @import "tailwindcss";
+@import "../styles/theme.css";
+@import "../styles/buttons.css";
+@import "../styles/primitives.css";
+@import "../styles/segmented-control.css";
+@import "../styles/market-navigation.css";
+@import "../styles/market-page.css";
+@import "../styles/site-footer.css";
+@import "../features/marketplace/styles/product-card.css";
+@import "../features/catalog/styles/catalog.css";
+@import "../features/product-detail/styles/product-detail.css";
 
-@theme inline {
-  /* Soft Marketplace Color System */
-  --color-linen: #F5F3EF;
-  --color-paper: #EBE7DF;
-  --color-hairline: #D5D0C5;
-  --color-ink: #121212;
-  --color-ink-muted: #5C5852;
-  --color-cobalt: #1D3BF5;
-  --color-pine: #0F5132;
-  --color-ochre: #C26D1F;
-
-  /* 2-Font Marketplace Pairing (+ RTL Urdu fallback) */
-  --font-heading: var(--font-plus-jakarta), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+@theme static {
+  --font-heading: var(--font-space-grotesk), var(--font-noto-urdu), system-ui, sans-serif;
+  --font-body: var(--font-manrope), var(--font-noto-urdu), system-ui, sans-serif;
   --font-urdu: var(--font-noto-urdu), serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-linen);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
   }
 
   body {
     font-family: var(--font-body);
-    background-color: var(--color-linen);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -37,7 +36,28 @@
     letter-spacing: -0.02em;
   }
 
-  [dir="rtl"] body {
+  [dir="rtl"] body,
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+  [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6,
+  :lang(ur) {
     font-family: var(--font-urdu);
+    letter-spacing: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--color-canvas);
+  }
+
+  .experience-section :focus-visible {
+    outline-color: var(--color-highlight);
+    box-shadow: 0 0 0 2px var(--color-panel-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

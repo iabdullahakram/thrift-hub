@@ -10,7 +10,7 @@
 </div>
 
 > [!IMPORTANT]
-> Development-stage prototype. The homepage and navigation exist; marketplace, AI generation, checkout and cloud services are not implemented yet. Payments will be sandbox only.
+> Development-stage prototype. The editorial homepage, shared mega navigation, searchable marketplace catalog, eight product detail routes, saved finds, demo bag, guided tour and photo/3D concept interactions are implemented locally. Production marketplace services, AI generation, checkout and cloud services remain pending; payments will be sandbox only. The linked deployment is unchanged until reviewed and published.
 
 ## Experience
 
@@ -96,9 +96,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | [Tech stack](docs/tech-stack.md) | Verified versions and planned dependencies |
 | [AI research](docs/ai-research.md) | 3D generation and visual search |
 | [Design](docs/design.md) | Experience map, AI viewer and proposed design direction |
-| [Design system & Figma](docs/design-system.md) | Review-ready visual concept, tokens, responsive layouts and motion rules |
+| [Design system & Figma](docs/design-system.md) | Implemented homepage, palette, typography, shared components, onboarding and motion rules |
 | [Deployment](docs/deployment.md) | Portable infra, Git and CI |
-| [Testing](docs/testing.md) | Evidence plan |
+| [Testing](docs/testing.md) | Reproducible homepage smoke test and future evidence gates |
 | [ADR 0001](docs/adr/0001-baseline.md) · [ADR 0002](docs/adr/0002-workspace-structure.md) | Decisions |
 | [Agent rules](AGENTS.md) · [Web rules](apps/web/AGENTS.md) | Coding conventions |
 | [Changelog](CHANGELOG.md) | Development milestones |
@@ -110,7 +110,13 @@ Open [http://localhost:3000](http://localhost:3000).
 - [x] Requirements baseline and documentation
 - [x] Workspace organization
 - [ ] 3D feasibility benchmark
-- [ ] Figma design and approval
-- [ ] Core API, catalog and data model
+- [x] Marketplace palette and typography foundation
+- [x] Shared button/link primitives and preview toggle states
+- [x] Shared UI foundation (cards, inputs, badges, feedback, modal drawer and motion)
+- [x] Creative homepage redesign, guided onboarding and local browser smoke test
+- [ ] Full accessibility, performance and cross-browser review
+- [ ] Full Figma design and approval
+- [x] Marketplace catalog and product detail frontend (sample data)
+- [ ] Core API, live catalog and data model
 - [ ] Seller studio, 3D, commerce and trust
 - [ ] Visual search, cloud deployment, testing and submission

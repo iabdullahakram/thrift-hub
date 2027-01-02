@@ -1,29 +1,14 @@
 "use client";
 
 import { Cube, Scan } from "@phosphor-icons/react";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { PreviewMode } from "../types/preview-mode";
 
 export function PreviewModeToggle({ previewMode, setPreviewMode }: { previewMode: PreviewMode; setPreviewMode: (mode: PreviewMode) => void }) {
   return (
-    <div className="experience-toggle" aria-label="Choose item preview">
-      <button
-        aria-pressed={previewMode === "lite"}
-        className={previewMode === "lite" ? "active" : ""}
-        onClick={() => setPreviewMode("lite")}
-        type="button"
-      >
-        <Scan aria-hidden="true" size={15} />
-        Lite 2D
-      </button>
-      <button
-        aria-pressed={previewMode === "interactive"}
-        className={previewMode === "interactive" ? "active" : ""}
-        onClick={() => setPreviewMode("interactive")}
-        type="button"
-      >
-        <Cube aria-hidden="true" size={15} />
-        Interactive 3D
-      </button>
-    </div>
+    <SegmentedControl<PreviewMode> label="Choose item preview" tone="dark" value={previewMode} onChange={setPreviewMode} options={[
+      { value: "lite", label: <><Scan size={17} aria-hidden="true" /> Photo view</> },
+      { value: "interactive", label: <><Cube size={17} aria-hidden="true" /> 3D concept</> },
+    ]} />
   );
 }

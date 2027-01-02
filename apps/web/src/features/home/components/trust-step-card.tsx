@@ -1,18 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { TrustStep } from "../data/trust-steps";
 
 export function TrustStepCard({ step, index }: { step: TrustStep; index: number }) {
   const StepIcon = step.icon;
+  const reduced = useReducedMotion();
 
   return (
     <motion.article
       className="trust-step"
-      initial={false}
+      initial={reduced ? false : { opacity: .85, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay: index * 0.1 }}
+      transition={{ duration: reduced ? 0 : .32, delay: reduced ? 0 : index * .04 }}
     >
       <div className="step-topline">
         <span>{step.number}</span>

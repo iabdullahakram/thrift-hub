@@ -10,23 +10,24 @@
 thrift-hub/
 ├── .github/workflows/        # Frontend CI
 ├── apps/web/
-│   ├── public/              # Static media
+│   ├── public/              # Static media (marketplace/ concept photography)
 │   ├── src/
 │   │   ├── app/             # Next.js routes, metadata, layouts
 │   │   ├── components/
 │   │   │   ├── layout/       # Navbar, footer, navigation controls
-│   │   │   ├── ui/           # Shared primitives (reserved)
+│   │   │   ├── ui/           # Shared UI primitives (buttons, cards, inputs, feedback, overlays)
 │   │   │   └── feedback/     # States and notifications (reserved)
 │   │   ├── features/
-│   │   │   ├── home/         # Existing page composition
-│   │   │   ├── catalog/      # Reserved business features
-│   │   │   ├── product-detail/
+│   │   │   ├── home/         # Homepage, guide and onboarding tour
+│   │   │   ├── marketplace/  # Shared sample data, product cards and visit-only state
+│   │   │   ├── catalog/      # URL filters, search, sorting, mobile filter drawer
+│   │   │   ├── product-detail/ # Gallery, purchase panel, reports and related finds
 │   │   │   └── ...
 │   │   ├── hooks/           # Shared React hooks
-│   │   ├── lib/             # Shared infrastructure adapters
-│   │   ├── styles/          # Shared style tokens (reserved)
+│   │   ├── lib/             # Shared adapters
+│   │   ├── styles/          # Shared design tokens and styles
 │   │   └── types/           # Web-only types
-│   └── tests/              # Unit and E2E (reserved)
+│   └── tests/              # Local production homepage and marketplace smoke tests; future unit/E2E
 ├── services/
 │   ├── api/src/modules/     # One bounded domain per directory
 │   └── ai-worker/src/thrift_hub_ai_worker/
