@@ -111,3 +111,5 @@ Phase 7 adds `apps/web/src/features/seller/{components,lib,styles}`, `app/seller
 ## Phase 8 — AI 3D visualization
 
 Phase 8 code is under apps/web/src/features/visualization and services/ai-worker/src/thrift_hub_ai_worker/{worker.py,pipelines}; migration and rollback test under database.
+
+Phase 9: apps/web/src/features/commerce contains buyer/seller shopping UI, server actions and styles; app/cart, app/wishlist, app/orders and app/login/otp are route entrypoints. Commerce migration and rollback-only verification belong under database/supabase/migrations and database/tests; implementation notes are in docs/commerce.md.

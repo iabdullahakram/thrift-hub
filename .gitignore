@@ -46,3 +46,6 @@ test-results/
 # Supabase CLI local metadata
 database/supabase/.temp/
 database/supabase/.branches/
+
+# Python editable install metadata
+*.egg-info/

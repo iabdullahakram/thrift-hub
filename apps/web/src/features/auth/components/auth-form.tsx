@@ -19,7 +19,7 @@ export function AuthForm({ kind, enabled }: { kind: Kind; enabled: boolean }) {
     {kind !== "reset" && <label className="auth-field"><span>{t("Email address")}</span><input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>}
     {kind !== "forgot" && <PasswordField create={kind !== "login"} />}
     {kind === "reset" && <PasswordField name="confirm" label="Confirm password" create />}
-    {kind === "login" && <Link className="auth-small-link" href="/forgot-password">{t("Forgot your password?")}</Link>}
+    {kind === "login" && <div className="otp-options"><Link className="auth-small-link" href="/forgot-password">{t("Forgot your password?")}</Link><Link className="auth-small-link" href="/login/otp">{t("Sign in with a code","کوڈ سے لاگ ان")}</Link></div>}
     {kind === "register" && <label className="auth-consent"><input required type="checkbox" name="rules"/><span>{t("I agree to the","میں متفق ہوں")} <Link href="/help/rules">{t("Marketplace rules")}</Link> {t("and understand this is a student prototype.","اور میں سمجھتا ہوں کہ یہ تعلیمی نمونہ ہے۔")}</span></label>}
     {!enabled && <p className="auth-feedback" role="status">Account services are not configured in this environment.</p>}
     {state.message && <p className="auth-feedback" data-success={!!state.success} role={state.success ? "status" : "alert"}>{state.message}</p>}

@@ -40,3 +40,5 @@ Phase 7 adds Supabase seller-owned listings and private media storage with RLS; 
 ## Phase 8 — AI 3D visualization
 
 Phase 8 adds a separate operator-triggered Python worker, private job metadata and GLB Storage, seller approval and a lazy buyer WebGL component. See [3D visualization](3d-visualization.md).
+
+Phase 9 commerce uses Supabase RLS for owner and participant access; authenticated invoker RPCs call private security-definer functions to lock inventory and produce sandbox orders atomically. No service-role credentials or actual payment processor are used by the frontend. See [commerce](commerce.md).

@@ -92,3 +92,7 @@ Phase 7: hosted rollback-only listing ownership/publication and cross-account RL
 ## Phase 8 — AI 3D visualization
 
 Phase 8: hosted rollback RLS passed; six worker unit tests and both prior real GLB files passed structural checks. Production viewer fixture passed real GLB load, lazy transfer, camera orbit, five viewport widths and 2D return with no runtime exceptions. See [3D visualization](3d-visualization.md) for pending authenticated acceptance.
+
+## Phase 9 — Commerce and OTP (2027-01-02)
+Hosted rollback-only database/tests/commerce-rls.sql passed cart/wishlist owner access, idempotent checkout, stock zero, unrelated account denial and authorized status transitions. Production email OTP delivery, authenticated browser checkout and WhatsApp sender verification remain acceptance gates. No paid service or real funds.
+Final Phase 9 lint, TypeScript and optimized production build passed. Isolated Chrome commerce smoke (apps/web/tests/commerce-smoke.sh) passed: login entry, OTP request form, 320/390/768/1024/1440 px overflow checks, guest cart/wishlist/order redirects, retained Urdu/RTL and zero runtime/network errors. This test does not send OTPs or purchase anything. Hosted security advisor reports one informational notice for checkout_batches: RLS enabled without policies, intentional because it is an inaccessible internal idempotency ledger with no anon/authenticated table grants.

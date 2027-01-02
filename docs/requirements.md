@@ -69,3 +69,10 @@ Seller listing lifecycle and original photo management are implemented for the p
 ## Phase 8 — AI 3D visualization
 
 FR-08 actual GLB viewer and seller approval implemented for pilot; one-job worker and free adapter implemented, but fresh authenticated end-to-end generation remains an acceptance gate.
+
+## Phase 9 — Commerce progress (2027-01-02)
+- FR-09: atomic stock decrement and automatic sold-out archival implemented and rollback-tested.
+- FR-10: persistent account wishlist for published listings; sample saves remain separate.
+- FR-13/14: account cart, estimated price and sandbox order creation with server-side stock/price checks and idempotency; no real payments or payment-provider failure simulation.
+- FR-15: participant-only order history and authorized sequential status changes.
+- Authentication: email OTP code UI and server actions implemented. Hosted template, authenticated delivery testing and official WhatsApp integration pending.

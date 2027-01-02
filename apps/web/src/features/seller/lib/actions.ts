@@ -28,7 +28,7 @@ export async function changeStatus(id:string,_state:SellerState,data:FormData):P
  const status=data.get("status");
  if(status!=="draft"&&status!=="published"&&status!=="archived")return invalid;
  if(status==="published"){
-  if(!canPublish(listing))return {message:"Add a photo, meaningful description and condition report before publishing."};
+  if(!canPublish(listing))return {message:"Add stock, a photo, meaningful description and condition report before publishing."};
   const urls=await signPhotos(session.client,listing.photo_paths);if(urls.length!==listing.photo_paths.length||urls.some(v=>!v))return {message:"One or more photos are unavailable. Upload the original photos again."};
  }
  const {data:updated,error}=await session.client.from("listings").update({status}).eq("id",id).eq("seller_id",session.user.id).eq("updated_at",listing.updated_at).select("id").maybeSingle();
