@@ -1,0 +1,18 @@
+.commerce-page { max-width: 1100px; margin-inline: auto; padding-block: 2rem 5rem; }
+.commerce-hero { padding: clamp(1.5rem,4vw,3rem); border-radius: 1.5rem; background: var(--color-panel-dark); color: var(--color-highlight); display: grid; gap: .65rem; }
+.commerce-hero h1 { font-size: clamp(2rem,5vw,3.8rem); line-height:1.1; }
+.commerce-hero a { justify-self:start; text-decoration:underline; text-underline-offset:5px; }
+.commerce-links { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1.25rem; }
+.commerce-links a { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1rem; border:1px solid var(--color-brand); border-radius:999px; transition:background .2s,color .2s,box-shadow .2s; }
+.commerce-links a:hover { background:var(--color-brand); color:white; box-shadow:0 5px 14px #193d2520; }
+.commerce-list { display:grid; gap:1rem; }
+.commerce-row,.commerce-summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border:1px solid #768b7660; border-radius:1.25rem; padding:1.25rem; }
+.commerce-row h2 { font-size:1.25rem; font-weight:650; margin:.4rem 0; }
+.commerce-summary { background:var(--color-highlight); color:var(--color-ink); }
+.commerce-summary strong { font-size:2rem; font-family:var(--font-heading); }
+.commerce-action,.commerce-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.commerce-quantity { display:flex; align-items:center; gap:.5rem; font-size:.85rem; }
+.commerce-quantity input { width:5rem; border:1px solid currentColor; border-radius:.5rem; padding:.45rem; }
+.commerce-safe { display:flex; gap:.5rem; align-items:center; margin-top:1.5rem; font-size:.9rem; }
+.commerce-skeleton { height: min(320px,40vh); border-radius:1.5rem; background:#ccd5c7; }
+@media (prefers-reduced-motion:no-preference) { .commerce-row { animation:commerce-in .3s ease-out both; } .commerce-skeleton { animation:commerce-pulse 1.4s infinite alternate; } @keyframes commerce-in { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:translateY(0)} } @keyframes commerce-pulse { to {opacity:.55} } }

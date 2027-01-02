@@ -39,3 +39,26 @@ The hosted project is an academic development environment, not a production serv
 ## Phase 7 — Seller Studio
 
 Seller Studio uses a verified session and seller account preference. Buyer accounts redirect to Account; unauthenticated routes redirect to Login. See [seller studio](seller-studio.md).
+
+## Phase 9 — Passwordless email OTP
+
+The /login/otp route requests an OTP for an existing account (no automatic account creation), verifies the code through Supabase and initializes the normal profile/session. Password sign-in remains available. Account existence is not disclosed in the request response. Supabase enforces OTP validity, expiry and rate limits; CAPTCHA and production SMTP remain prerequisites for a public launch.
+
+**Required dashboard setup:** Authentication → Email Templates → Magic Link. Save a template containing the code placeholder:
+
+```html
+<h2>Your Thrift Hub sign-in code</h2>
+<p>Enter this one-time code on the login screen: <strong>{{ .Token }}</strong></p>
+<p>If you did not request this code, ignore this email. Do not share it.</p>
+```
+
+Keep signup confirmation and password recovery templates unchanged. Use an authorized test inbox, request a code at /login/otp, enter it and verify the account session. Test an invalid/expired code and a non-existing address. Do not share codes or credentials. The connected database tool cannot edit hosted Auth email templates.
+
+WhatsApp is not configured. Native Supabase WhatsApp OTP supports Twilio or Twilio Verify; an official sender, provider credentials, verified phone association and a delivery test are required. Do not rely on unofficial WhatsApp Web sessions as an authentication gateway. No paid provider was enabled.
+
+- https://supabase.com/docs/guides/auth/auth-email-passwordless
+- https://supabase.com/docs/guides/auth/phone-login
+- https://supabase.com/docs/guides/auth/auth-smtp
+
+## Phase 9 refinement
+Hosted Magic Link or OTP template was verified with the code placeholder, and the branded subject was saved. Actual email receipt and successful verification still need an existing confirmed account and authorized inbox. The auth screens now use a focused single-row header, mobile form-first layout and translated titles. No SMS/WhatsApp provider was enabled.

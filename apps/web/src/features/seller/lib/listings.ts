@@ -11,4 +11,4 @@ export function readListing(data:FormData) {
  if(title.length<3||title.length>100||!categories.some(c=>c.id===category)||!["new","pre-loved"].includes(condition)||description.length>2000||condition_notes.length>1000||!/^\d+$/.test(price)||!Number.isInteger(price_pkr)||price_pkr<1||price_pkr>100000000||!/^\d+$/.test(qty)||!Number.isInteger(stock)||stock<1||stock>1000||(condition==="pre-loved"&&stock!==1))return null;
  return {title,category,condition,description,condition_notes,price_pkr,stock};
 }
-export function canPublish(listing:Listing){return listing.photo_paths.length>0&&listing.description.trim().length>=10&&listing.condition_notes.trim().length>=3}
+export function canPublish(listing:Listing){return listing.stock>0&&listing.photo_paths.length>0&&listing.description.trim().length>=10&&listing.condition_notes.trim().length>=3}

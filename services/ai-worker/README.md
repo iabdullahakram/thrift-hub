@@ -12,16 +12,10 @@ python3 -m venv ~/.venvs/thrift-hub-ai
 source ~/.venvs/thrift-hub-ai/bin/activate
 python -m pip install -r services/ai-worker/requirements-sf3d.lock
 python -m pip install --no-deps -e ./services/ai-worker
-export SUPABASE_URL='https://hcggdzazijxqklhbwafh.supabase.co'
-read -rsp 'Supabase backend secret key: ' SUPABASE_WORKER_SECRET; echo
-export SUPABASE_WORKER_SECRET
-read -rsp 'Hugging Face free-account read token: ' HF_TOKEN; echo
-export HF_TOKEN
-python -m thrift_hub_ai_worker.worker
-unset HF_TOKEN SUPABASE_WORKER_SECRET
+python services/ai-worker/scripts/run_local.py
 ```
 
-Use a backend secret from your existing project's API Keys dashboard, never the public key or a Next.js variable. Use a least-privilege HF read token from https://huggingface.co/settings/tokens on a free account without paid credits. Enter secrets locally into the hidden prompts; never paste them in chat/commits. Do not automate paid calls or rotate accounts to bypass limits.
+Use a backend secret from your existing project's API Keys dashboard, never the public key or a Next.js variable. Use a least-privilege HF read token from https://huggingface.co/settings/tokens on a free account without paid credits. The shell-independent launcher prompts with Python getpass; enter replacement secrets locally only. Never paste secrets into chat, shell commands, commits or screenshots. If a credential is exposed, revoke it and create a replacement before running the worker. The launcher passes secrets only to the child process and does not save them in files or history. Do not automate paid calls or rotate accounts to bypass limits.
 
 For a permitted actual GLB export from the exact consented job image, use:
 ```bash

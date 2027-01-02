@@ -1,0 +1,18 @@
+begin;
+insert into auth.users(id,email,email_confirmed_at) values ('a0000000-0000-4000-8000-000000000001','phase9-buyer@example.invalid',now()),('a0000000-0000-4000-8000-000000000002','phase9-seller@example.invalid',now()),('a0000000-0000-4000-8000-000000000003','phase9-other@example.invalid',now());
+insert into public.listings(id,seller_id,title,category,condition,description,condition_notes,price_pkr,stock,status,photo_paths) values ('b0000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000002','Commerce test','apparel','pre-loved','Test description','Good',1500,1,'published',array['a0000000-0000-4000-8000-000000000002/b0000000-0000-4000-8000-000000000001/c0000000-0000-4000-8000-000000000001.jpg']);
+set local role authenticated;
+select set_config('request.jwt.claim.sub','a0000000-0000-4000-8000-000000000001',true);
+insert into public.wishlist_items(listing_id) values ('b0000000-0000-4000-8000-000000000001');
+insert into public.cart_items(listing_id,quantity) values ('b0000000-0000-4000-8000-000000000001',1);
+select public.checkout_cart('d0000000-0000-4000-8000-000000000001');
+select public.checkout_cart('d0000000-0000-4000-8000-000000000001');
+do $$ begin if (select count(*) from public.orders)<>1 or (select count(*) from public.cart_items)<>0 then raise exception 'checkout failed'; end if; end $$;
+select set_config('request.jwt.claim.sub','a0000000-0000-4000-8000-000000000003',true);
+do $$ begin if exists(select 1 from public.orders) or exists(select 1 from public.wishlist_items) then raise exception 'privacy failed'; end if; end $$;
+select set_config('request.jwt.claim.sub','a0000000-0000-4000-8000-000000000002',true);
+do $$ declare oid uuid; begin select id into oid from public.orders; if oid is null or (select stock from public.listings where id='b0000000-0000-4000-8000-000000000001')<>0 then raise exception 'stock or seller access failed'; end if; perform public.advance_order(oid,'processing'); perform public.advance_order(oid,'shipped'); end $$;
+select set_config('request.jwt.claim.sub','a0000000-0000-4000-8000-000000000001',true);
+do $$ declare oid uuid; begin select id into oid from public.orders; perform public.advance_order(oid,'completed'); if (select status from public.orders where id=oid)<>'completed' then raise exception 'status failed'; end if; end $$;
+reset role;
+rollback; select 'checkout idempotency, RLS privacy, sold-out stock, seller and buyer transitions passed' as result;

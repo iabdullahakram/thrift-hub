@@ -4,3 +4,19 @@
 @media(max-width:1023px){.search-discovery{min-width:0;width:100%}.nav-main{gap:7px}.nav-saved{display:none}.nav-account{display:grid}.search-key{display:none}}
 @media(max-width:639px){#nav-account-target{display:none}.nav-main{gap:7px 5px}.home-tour{inset-inline-end:10px;inset-block-end:10px}.tour-panel{width:min(345px,calc(100vw - 20px))}.search-discovery{padding:9px}.search-result-price{font-size:.65rem}.search-thumb{width:42px;height:42px}.search-photo-list strong{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){.search-discovery *, .tour-copy{transition:none!important;animation:none!important}}
+
+/* Phase 9 refinement: one toolbar, categories inside an accessible on-demand drawer. */
+.compact-header .nav-main{padding-block:7px;gap:12px}
+.compact-header .nav-mobile-menu{display:grid}
+.compact-header .nav-action{border-radius:12px}
+.compact-header #nav-menu-target .nav-action{background:var(--color-brand);color:var(--color-canvas)}
+.compact-header #nav-menu-target .nav-action:hover{background:var(--color-highlight);color:var(--color-brand)}
+.compact-header .nav-search-form{height:44px}
+.compact-header .nav-search-submit{width:34px;height:34px}
+.compact-header .nav-sell{min-height:44px}
+body:has(.auth-shell) .compact-header .nav-main{grid-template-columns:minmax(0,1fr) auto}
+body:has(.auth-shell) .compact-header .nav-search,body:has(.auth-shell) .compact-header .primary-nav,body:has(.auth-shell) .compact-header .nav-saved,body:has(.auth-shell) .compact-header .nav-bag,body:has(.auth-shell) .compact-header .nav-actions>button[aria-label="Shopping Bag"],body:has(.auth-shell) .compact-header .nav-sell{display:none!important}
+body:has(.auth-shell) .compact-header .nav-actions{grid-column:2;grid-row:1}
+@media(max-width:1023px){.compact-header .nav-main{padding-block:5px;gap:4px 8px}.compact-header .nav-search-form{height:42px}}
+@media(max-width:639px){.compact-header .nav-main{gap:4px 5px}.compact-header #nav-account-target{display:block}.compact-header .nav-action{width:40px;height:44px}.compact-header .market-brand-wordmark{font-size:1.22rem}.compact-header .market-brand{gap:5px}}
+@media(max-width:370px){.compact-header .market-brand-wordmark{display:none}}

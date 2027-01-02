@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../features/commerce/styles/index.css";
 @import "../features/visualization/styles/index.css";
 @import "../styles/theme.css";
 @import "../styles/buttons.css";

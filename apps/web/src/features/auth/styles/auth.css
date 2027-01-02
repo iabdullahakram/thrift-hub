@@ -5,3 +5,23 @@
 @media(max-width:850px){.auth-shell{grid-template-columns:1fr;gap:22px}.auth-editorial{min-height:220px;max-height:280px}.auth-editorial-copy{padding:20px}.auth-editorial h2{font-size:2.4rem;margin:10px 0}.auth-editorial h2 br{display:none}.auth-editorial p{font-size:.83rem}.auth-editorial a{margin-top:10px}.auth-panel{max-width:600px;margin:auto;padding-bottom:0}.account-grid{grid-template-columns:1fr}.account-banner{align-items:flex-start;flex-direction:column}}
 @media(max-width:500px){.auth-shell{padding-top:15px}.auth-editorial{min-height:180px;max-height:220px}.auth-editorial h2{font-size:1.8rem}.auth-editorial p{display:none}.auth-lime-label{font-size:.67rem}.auth-panel h1{font-size:2.5rem}.auth-mode label>span{padding:10px 24px 10px 10px}.auth-mode small{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){.auth-spinner{animation:none}.auth-field input,.auth-mode label>span,.account-shortcut{transition:none}}
+
+.otp-options { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem; }
+.otp-method { display: flex; align-items: center; gap: .8rem; padding: .9rem; border: 1px solid currentColor; border-radius: 1rem; color: var(--color-brand); }
+.otp-method div { flex: 1; }
+.otp-method p { margin: .25rem 0 0; font-size: .8rem; }
+.otp-future { opacity: .72; border-style: dashed; }
+.otp-code input[name="token"] { letter-spacing: .4em; font-variant-numeric: tabular-nums; font-size: 1.4rem; }
+@media (prefers-reduced-motion: no-preference) { .otp-code { animation: otp-appear .25s ease-out both; } @keyframes otp-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } }
+
+/* Prioritize the form at narrow widths and fit the primary action above the fold. */
+.auth-shell{max-width:1120px;min-height:0;padding-block:clamp(18px,3vw,38px) 48px;gap:clamp(24px,4vw,58px)}
+.auth-editorial{min-height:480px}
+.auth-panel{padding:clamp(16px,3vw,30px);background:color-mix(in srgb,var(--color-canvas) 65%,white);border:1px solid var(--color-border);border-radius:20px}
+.auth-panel h1{font-size:clamp(2.15rem,4vw,3.6rem)}
+.auth-subtitle{margin-bottom:18px}
+.auth-panel .otp-options{padding-block:4px}
+.auth-panel .auth-submit{transition:background var(--motion-control),transform var(--motion-control),box-shadow var(--motion-control)}
+@media(max-width:850px){.auth-shell{gap:16px}.auth-panel{grid-row:1}.auth-editorial{min-height:200px;max-height:245px}.auth-panel h1{font-size:2.5rem}}
+@media(max-width:500px){.auth-panel{padding:18px 15px;border-radius:16px}.auth-editorial{min-height:175px}}
+@media(prefers-reduced-motion:reduce){.auth-panel .auth-submit{transition:none}}

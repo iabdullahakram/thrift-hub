@@ -10,7 +10,7 @@
 </div>
 
 > [!IMPORTANT]
-> Development-stage prototype. The editorial homepage, shared mega navigation, searchable marketplace catalog, eight product detail routes, saved finds, demo bag, guided tour and photo/3D concept interactions are implemented locally. Supabase Auth and owner-scoped profiles are connected to a free hosted project; buyer/seller account UI, help centre, rules and English/Urdu core interface are implemented. Public email delivery and positive end-to-end auth confirmation remain pending. Live inventory, AI generation, checkout and remaining cloud services are planned; payments will be sandbox only. The linked deployment is unchanged until reviewed and published.
+> Development-stage prototype. Phases 1–9 include the editorial marketplace, Supabase Auth and seller inventory, seller-approved 3D viewer and free-provider worker, account wishlist, shopping bag and atomic sandbox orders. Email OTP UI and hosted template are configured; authorized delivery testing is pending. Fresh AI generation requires an authenticated worker and queued listing. No real payments or shipping. The deployment must be verified separately.
 
 ## Experience
 
@@ -37,7 +37,7 @@ flowchart LR
 | --- | --- |
 | [`apps/web`](apps/web/README.md) | Existing frontend, reorganized by feature |
 | [`services/api`](services/api/README.md) | Modular API scaffold |
-| [`services/ai-worker`](services/ai-worker/README.md) | Python worker scaffold |
+| [`services/ai-worker`](services/ai-worker/README.md) | Local generation worker and validation |
 | [`packages/shared-types`](packages/shared-types/README.md) | Shared contracts scaffold |
 | [`database`](database/README.md) | Supabase migration/seed workspace |
 | [`infra`](infra/README.md) | Local Compose + inactive cloud scaffolding |
@@ -83,13 +83,15 @@ Open [http://localhost:3000](http://localhost:3000).
 | Optional local DB | `docker compose -f infra/docker/compose.yml up -d` |
 
 > [!NOTE]
-> No API or AI-worker start command yet. Terraform roots are placeholders and the old cloud deployment workflow is inactive. Do not provision resources until approved.
+> The API workspace remains a scaffold; see [AI worker setup](services/ai-worker/README.md) for local generation. Terraform roots are placeholders and the old cloud deployment workflow is inactive. Do not provision resources until approved.
 
 ## Documentation hub
 
 | Read | What you will find |
 | --- | --- |
 | [Academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/view) | Living university report (Google sharing settings determine access) |
+| [Project status](docs/project-status.md) | Phase-by-phase delivery and remaining acceptance gates |
+| [Commerce](docs/commerce.md) | Account shopping bag, wishlist and sandbox orders |
 | [Requirements](docs/requirements.md) | FR-01–FR-20 and acceptance targets |
 | [Folder structure](docs/folder-structure.md) | Naming and where to add each file |
 | [Architecture](docs/architecture.md) | Target system, data boundaries |
