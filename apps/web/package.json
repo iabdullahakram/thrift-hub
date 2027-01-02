@@ -10,6 +10,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@google/model-viewer": "4.4.0",
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.121.0",
@@ -18,7 +19,8 @@
     "next": "16.5.3",
     "postcss": "^8.5.35",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.183.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

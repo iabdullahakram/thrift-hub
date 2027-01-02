@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 — AI-powered 2D to 3D visualization (Phase 8)
+- Added consented reconstruction queue, private GLB storage, bounded Python worker and free Stable Fast 3D provider adapter, with manual validated SF3D/InstantMesh import. Seller reviews and approves models; buyers have optional lazy WebGL orbit, zoom, reset, rotation and loading/failure fallback.
+- Applied RLS migration, verified ownership/publication and existing genuine GLBs. Worker unit tests and production real-GLB viewer smoke (lazy transfer, orbit, five viewport widths, 2D return) passed. New authenticated GPU generation and seller upload/approval acceptance require local secrets and confirmed seller; no paid resources or published research binaries.
+
 ## 2027-01-02 — Seller Studio and contextual marketplace guidance (Phase 7)
 - Added protected studio, draft creation, inventory management, original photo uploads, private owner preview, publication, unpublication and archival. Published seller listings now feed home and catalog separately from concept inventory.
 - Applied listing and private media RLS migration; seller ownership, publication readiness and upload restrictions enforced. Added rollback-only RLS checks and documented positive authenticated browser acceptance separately.

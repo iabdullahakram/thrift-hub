@@ -178,3 +178,7 @@ Auth and help pages reuse forest/cream/lime/coral, Space Grotesk/Manrope and Not
 ## Phase 7 — Seller Studio
 
 Seller workspace reuses existing theme tokens, shared controls and focus-visible states. Contextual guide uses a measured, viewport-clamped arrow panel and route-specific content. Urdu translations cover seller controls and new feedback; user content remains original.
+
+## Phase 8 — AI 3D visualization
+
+Phase 8 uses a forest segmented view toggle, radial cream 3D stage, actual progress and neutral skeleton, status iconography and reduced-motion support.

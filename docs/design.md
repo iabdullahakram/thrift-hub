@@ -58,3 +58,7 @@ Journey: sign in / register (buyer or seller preference) → confirm email → a
 ## Phase 7 — Seller Studio
 
 Phase 7 includes a forest/cream seller workspace, status panels, photo gallery, and contextual anchored onboarding. The guide selects actual visible route controls with an arrow, scroll tracking, mobile fallback and reduced-motion support.
+
+## Phase 8 — AI 3D visualization
+
+Phase 8 adds a consent form, status stages, ready-model inspection, seller approval and photograph-first 2D/3D toggle. Forest/cream/lime, Urdu and reduced motion are retained. No generated mesh is presented as verified condition evidence.

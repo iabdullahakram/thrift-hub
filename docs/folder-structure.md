@@ -107,3 +107,7 @@ See [API workspace](../services/api/README.md), [AI worker](../services/ai-worke
 ## Phase 7 — Seller Studio
 
 Phase 7 adds `apps/web/src/features/seller/{components,lib,styles}`, `app/seller/listings/{new,[id]}`, `app/listing/[id]`, and the seller migration and SQL test under `database/`. The guide is located under the existing home feature and shared site-tour stylesheet.
+
+## Phase 8 — AI 3D visualization
+
+Phase 8 code is under apps/web/src/features/visualization and services/ai-worker/src/thrift_hub_ai_worker/{worker.py,pipelines}; migration and rollback test under database.

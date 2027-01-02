@@ -1,6 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "thrift-hub-ai-worker"
-version = "0.1.0"
-description = "Reserved asynchronous AI worker for 3D reconstruction and visual search"
+version = "0.2.0"
+description = "Consent-gated asynchronous product image reconstruction worker"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.optional-dependencies]
+sf3d = ["gradio-client==2.7.2", "Pillow==13.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -25,3 +25,7 @@ Sign in with a confirmed email and choose seller mode in Account. Enter an accur
 Run `pnpm lint`, `pnpm type-check`, `pnpm build`, then `bash apps/web/tests/seller-smoke.sh` with configured Supabase environment. The rollback-only hosted SQL test `database/tests/seller-listings-rls.sql` passed for owner creation/read/update/publication, cross-account denial, foreign photo paths, anonymous draft/archived denial, published reads and restricted ownership updates. No persistent synthetic data created.
 
 Positive human acceptance still requires a confirmed seller inbox: upload a real image, preview privately, publish, confirm anonymous visibility, unpublish and archive, then verify a different account cannot edit it. The default Supabase mail restrictions remain; public email delivery requires SMTP configuration. Do not treat the pilot as a production commerce service.
+
+## Phase 8 — AI 3D visualization
+
+Phase 8: optional 3D request after original photo upload and explicit provider consent. Worker processes, seller previews and approves; 2D publishing is never blocked.

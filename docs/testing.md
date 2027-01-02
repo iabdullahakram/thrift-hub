@@ -88,3 +88,7 @@ Final sequential run: ESLint (zero warnings/errors), TypeScript and optimized pr
 ## Phase 7 — Seller Studio
 
 Phase 7: hosted rollback-only listing ownership/publication and cross-account RLS checks passed. Browser smoke coverage extends guest seller redirects, live inventory, contextual catalog tour and Urdu RTL. Confirmed seller photo round-trip remains a manual acceptance gate (see [seller studio](seller-studio.md)).
+
+## Phase 8 — AI 3D visualization
+
+Phase 8: hosted rollback RLS passed; six worker unit tests and both prior real GLB files passed structural checks. Production viewer fixture passed real GLB load, lazy transfer, camera orbit, five viewport widths and 2D return with no runtime exceptions. See [3D visualization](3d-visualization.md) for pending authenticated acceptance.
