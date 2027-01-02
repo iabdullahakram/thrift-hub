@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 — Compact navigation and credential setup refinement
+- Replaced the permanent category rail with a compact toolbar and accessible category drawer. Session-verified navigation distinguishes real account commerce from the guest sample experience; auth screens prioritize forms and translated titles. Converted existing brand artwork into a multi-size favicon.
+- Verified hosted email OTP template and saved branded subject. Replaced Bash-specific secret prompts with a shell-independent local worker launcher; actual email delivery and fresh reconstruction remain pending.
+
 ## 2027-01-02 — Commerce and email OTP (Phase 9)
 - Added persistent wishlist, account shopping bag, quantity editing, atomic idempotent sandbox checkout, stock exhaustion and participant-scoped order history/status transitions. Hosted rollback smoke verified these boundaries. Sample products remain visit-only.
 - Added passwordless email code route with English/Urdu controls and honest WhatsApp pending state; hosted OTP template, authorized email delivery and official WhatsApp sender are pending. No new dependencies or paid services.

@@ -182,3 +182,6 @@ Seller workspace reuses existing theme tokens, shared controls and focus-visible
 ## Phase 8 — AI 3D visualization
 
 Phase 8 uses a forest segmented view toggle, radial cream 3D stage, actual progress and neutral skeleton, status iconography and reduced-motion support.
+
+## Compact navigation refinement
+Guest and signed-in visitors have a single desktop toolbar; the category rail and hover mega menu are no longer permanently mounted. Categories remain accessible using the on-demand drawer (including desktop). Signed-in visitors use actual account wishlist/cart/order links; guests retain the clearly labeled sample experience. On smaller screens search occupies a compact second row. Auth screens prioritize the form with a reduced header and responsive editorial image. Favicon uses the existing marketplace brand logo.

@@ -76,3 +76,6 @@ FR-08 actual GLB viewer and seller approval implemented for pilot; one-job worke
 - FR-13/14: account cart, estimated price and sandbox order creation with server-side stock/price checks and idempotency; no real payments or payment-provider failure simulation.
 - FR-15: participant-only order history and authorized sequential status changes.
 - Authentication: email OTP code UI and server actions implemented. Hosted template, authenticated delivery testing and official WhatsApp integration pending.
+
+### Phase 9 refinement — verified configuration and remaining gates
+The compact guest/authenticated navigation and branded OTP template are implemented. New authenticated OTP receipt, seller upload, actual free GPU generation and buyer order completion still need an authorized inbox and test listings. Credential input now uses a shell-independent hidden prompt; rotate exposed credentials before testing.

@@ -59,3 +59,6 @@ WhatsApp is not configured. Native Supabase WhatsApp OTP supports Twilio or Twil
 - https://supabase.com/docs/guides/auth/auth-email-passwordless
 - https://supabase.com/docs/guides/auth/phone-login
 - https://supabase.com/docs/guides/auth/auth-smtp
+
+## Phase 9 refinement
+Hosted Magic Link or OTP template was verified with the code placeholder, and the branded subject was saved. Actual email receipt and successful verification still need an existing confirmed account and authorized inbox. The auth screens now use a focused single-row header, mobile form-first layout and translated titles. No SMS/WhatsApp provider was enabled.

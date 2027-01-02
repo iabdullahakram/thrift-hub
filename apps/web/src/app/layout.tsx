@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LocaleProvider } from "@/features/locale/locale-provider";
-import { AccountLink, GuestAccountLink } from "@/components/layout/navigation/account-link";
+import { GuestAccountLink } from "@/components/layout/navigation/account-link";
+import { SessionNavbar } from "@/components/layout/navigation/session-navbar";
 import { HomeTour } from "@/features/home/components/home-tour";
 import { Space_Grotesk, Manrope, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
@@ -55,7 +56,7 @@ export default function RootLayout({
         <LocaleProvider><MotionProvider>
           <MarketplaceProvider>
             <a className="skip-link" href="#main-content">Skip to main content</a>
-            <Navbar account={<Suspense fallback={<GuestAccountLink/>}><AccountLink/></Suspense>} />
+            <Suspense fallback={<Navbar account={<GuestAccountLink/>}/>}><SessionNavbar/></Suspense>
             <main id="main-content">{children}</main>
             <SiteFooter /><Suspense fallback={null}><HomeTour/></Suspense>
           </MarketplaceProvider>

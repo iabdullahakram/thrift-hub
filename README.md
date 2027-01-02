@@ -10,7 +10,7 @@
 </div>
 
 > [!IMPORTANT]
-> Development-stage prototype. Phases 1–9 include the editorial marketplace, Supabase Auth and seller inventory, seller-approved 3D viewer and free-provider worker, account wishlist, shopping bag and atomic sandbox orders. Email OTP UI is implemented; hosted template and authorized delivery testing are pending. Fresh AI generation requires an authenticated worker and queued listing. No real payments or shipping. The deployment must be verified separately.
+> Development-stage prototype. Phases 1–9 include the editorial marketplace, Supabase Auth and seller inventory, seller-approved 3D viewer and free-provider worker, account wishlist, shopping bag and atomic sandbox orders. Email OTP UI and hosted template are configured; authorized delivery testing is pending. Fresh AI generation requires an authenticated worker and queued listing. No real payments or shipping. The deployment must be verified separately.
 
 ## Experience
 
@@ -90,6 +90,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Read | What you will find |
 | --- | --- |
 | [Academic report](https://docs.google.com/document/d/1vZwHrRO3UNTVytbJAdchogMtdwzQo2b3ahRUq_8RxS8/view) | Living university report (Google sharing settings determine access) |
+| [Project status](docs/project-status.md) | Phase-by-phase delivery and remaining acceptance gates |
 | [Commerce](docs/commerce.md) | Account shopping bag, wishlist and sandbox orders |
 | [Requirements](docs/requirements.md) | FR-01–FR-20 and acceptance targets |
 | [Folder structure](docs/folder-structure.md) | Naming and where to add each file |
