@@ -102,3 +102,7 @@ Phase 9 refinement: lint, type-check, optimized production build and Python depe
 The commerce smoke passed at all five widths with zero runtime/network errors. Catalog regression initially sampled a streamed route before navigation settled; its other checks passed. A focused mobile regression confirmed category-filtered catalog → drawer Explore → all eight products, empty query string, closed drawer and zero runtime/network errors. The committed test now waits for the complete route/content condition rather than sampling immediately.
 
 Session-gated mega navbar: restored upper navigation styles exactly to the pre-refinement version. Guest rendering is checked for upper primary links/search, no lower mega rail, original desktop menu breakpoint and catalog navigation. The lower rail is gated by server-verified email confirmation; authenticated browser acceptance remains pending. Lint, type-check and production build passed.
+
+### AI worker credential diagnostics (2027-01-02)
+
+- Ubuntu worker virtual environment: 10 unit tests passed, including read-only checks, modern API key header and sanitized provider failures. Python dependency check passed. Web lint, type-check and build passed using unchanged cached targets. Hosted gateway logged HTTP 401; successful live credential verification and a new GPU reconstruction remain pending.
