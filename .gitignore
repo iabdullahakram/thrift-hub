@@ -42,3 +42,7 @@ test-results/
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
+
+# Supabase CLI local metadata
+database/supabase/.temp/
+database/supabase/.branches/

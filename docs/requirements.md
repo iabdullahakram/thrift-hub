@@ -57,3 +57,7 @@ Detailed acceptance criteria are proposed, not tested. Legacy KYC, GPS, regional
 | FR-13 | Visit-only demo bag and subtotal | Server stock/price validation |
 
 No requirement is fully accepted as a production implementation on this evidence alone.
+
+## Phase 6 requirement progress — 2027-01-02
+
+FR-01: Registration, sign-in, confirmation callback, recovery and session-protected account/profile implementation connected to hosted Supabase. Owner-only profile isolation and guest denial tested. Positive email confirmation, signed-in profile/persistence and recovery acceptance require real authorized inbox testing. FR-04: buyer/seller account preference and guidance implemented; storefront, seller listing workflows and server-side seller capabilities remain planned. No administrative roles granted. Language support: English and Urdu core controls/help/forms; full translation and other languages pending.

@@ -10,7 +10,7 @@
 </div>
 
 > [!IMPORTANT]
-> Development-stage prototype. The editorial homepage, shared mega navigation, searchable marketplace catalog, eight product detail routes, saved finds, demo bag, guided tour and photo/3D concept interactions are implemented locally. Production marketplace services, AI generation, checkout and cloud services remain pending; payments will be sandbox only. The linked deployment is unchanged until reviewed and published.
+> Development-stage prototype. The editorial homepage, shared mega navigation, searchable marketplace catalog, eight product detail routes, saved finds, demo bag, guided tour and photo/3D concept interactions are implemented locally. Supabase Auth and owner-scoped profiles are connected to a free hosted project; buyer/seller account UI, help centre, rules and English/Urdu core interface are implemented. Public email delivery and positive end-to-end auth confirmation remain pending. Live inventory, AI generation, checkout and remaining cloud services are planned; payments will be sandbox only. The linked deployment is unchanged until reviewed and published.
 
 ## Experience
 
@@ -98,7 +98,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | [Design](docs/design.md) | Experience map, AI viewer and proposed design direction |
 | [Design system & Figma](docs/design-system.md) | Implemented homepage, palette, typography, shared components, onboarding and motion rules |
 | [Deployment](docs/deployment.md) | Portable infra, Git and CI |
-| [Testing](docs/testing.md) | Reproducible homepage smoke test and future evidence gates |
+| [Testing](docs/testing.md) | Reproducible local browser, SQL security and future evidence gates |
+| [Authentication setup](docs/authentication.md) | Supabase configuration, account security and email-delivery limitations |
 | [ADR 0001](docs/adr/0001-baseline.md) · [ADR 0002](docs/adr/0002-workspace-structure.md) | Decisions |
 | [Agent rules](AGENTS.md) · [Web rules](apps/web/AGENTS.md) | Coding conventions |
 | [Changelog](CHANGELOG.md) | Development milestones |
@@ -117,6 +118,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - [ ] Full accessibility, performance and cross-browser review
 - [ ] Full Figma design and approval
 - [x] Marketplace catalog and product detail frontend (sample data)
+- [x] Supabase authentication integration, account profiles and help centre (positive email flow awaiting verification)
+- [ ] Public SMTP, redirect settings and complete authentication acceptance
 - [ ] Core API, live catalog and data model
 - [ ] Seller studio, 3D, commerce and trust
 - [ ] Visual search, cloud deployment, testing and submission

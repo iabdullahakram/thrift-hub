@@ -69,3 +69,7 @@ No new dependencies installed in the restructuring phase. Proposed libraries are
 ## Phase 5 frontend implementation
 
 Existing Next.js App Router static route generation (eight sample product IDs), React client context for visit-only state, URLSearchParams for shareable filters, Framer Motion for selected/navigation transitions and Next Image for local media. No new dependencies or lockfile modifications. Backend catalog queries, authentication, persistent cart/wishlist, actual model rendering and checkout remain separate integrations.
+
+## Phase 6 authentication and UI
+
+Pinned @supabase/ssr 0.12.7 and @supabase/supabase-js 2.121.0; lockfile updated. Existing Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3 and Framer Motion unchanged. Existing ESLint 10 vs compatibility ranges in eslint-plugin-import/jsx-a11y/react is still reported by pnpm peers check; lint, type-check and build run successfully. Supabase Postgres 17 free project (ap-south-1); authenticated RLS profile table. No service-role or secret key is required. No additional animation or i18n package.

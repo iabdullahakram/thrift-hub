@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useLocale } from "@/features/locale/locale-provider";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Cube, MagnifyingGlassPlus, Scan, X } from "@phosphor-icons/react";
@@ -12,14 +13,15 @@ import type { Product } from "@/features/marketplace/data/sample-products";
 type View = "photo" | "detail" | "concept";
 
 export function ProductGallery({ product }: { product: Product }) {
+  const {t}=useLocale();
   const [view, setView] = useState<View>("photo");
   const [zoomOpen, setZoomOpen] = useState(false);
   const reduced = useReducedMotion();
-  const options: { value: View; label: React.ReactNode }[] = [{ value: "photo", label: <><Scan size={16} aria-hidden="true" /> Full photo</> }, { value: "detail", label: "Detail crop" }];
-  if (product.mode === "3D concept") options.push({ value: "concept", label: <><Cube size={16} aria-hidden="true" /> 3D concept</> });
+  const options: { value: View; label: React.ReactNode }[] = [{ value: "photo", label: <><Scan size={16} aria-hidden="true" /> {t("Full photo")}</> }, { value: "detail", label: t("Detail crop") }];
+  if (product.mode === "3D concept") options.push({ value: "concept", label: <><Cube size={16} aria-hidden="true" /> {t("3D concept")}</> });
   return (
     <section className="product-gallery" aria-labelledby="gallery-title">
-      <div className="gallery-heading"><h2 id="gallery-title">Take a closer look.</h2><SegmentedControl<View> value={view} onChange={setView} options={options} label="Product view" /></div>
+      <div className="gallery-heading"><h2 id="gallery-title">{t("Take a closer look.")}</h2><SegmentedControl<View> value={view} onChange={setView} options={options} label="Product view" /></div>
       <div className="gallery-stage" data-view={view}>
         <motion.div className="gallery-photo" animate={{ rotateY: view === "concept" && !reduced ? -10 : 0, rotateX: view === "concept" && !reduced ? 3 : 0 }} transition={{ duration: reduced ? 0 : .32, ease: [.22, 1, .36, 1] }}>
           <Image src={product.image} alt={product.alt} fill sizes="(max-width: 900px) 94vw, 650px" preload />

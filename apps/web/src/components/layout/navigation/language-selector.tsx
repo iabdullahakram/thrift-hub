@@ -6,7 +6,7 @@ import { LOCALES } from "./data/locales";
 import type { LocaleCode } from "./types/navigation";
 import { useEffect, useRef, useState } from "react";
 
-export function LanguageSelector({ locale, setLocale }: { locale: LocaleCode; setLocale: (locale: LocaleCode) => void }) {
+export function LanguageSelector({ locale, setLocale }: { locale: LocaleCode; setLocale: (locale: "EN" | "UR") => void }) {
   const [langOpen, setLangOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -47,14 +47,16 @@ export function LanguageSelector({ locale, setLocale }: { locale: LocaleCode; se
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.14 }}
-            className="absolute end-0 top-[calc(100%+6px)] z-50 w-36 overflow-hidden rounded-lg border border-border bg-canvas p-1 shadow-lg"
+            className="absolute end-0 top-[calc(100%+6px)] z-50 w-48 overflow-hidden rounded-lg border border-border bg-canvas p-1 shadow-lg"
           >
             {LOCALES.map((loc) => (
               <button
                 key={loc.code}
                 aria-pressed={locale === loc.code}
+                disabled={loc.code !== "EN" && loc.code !== "UR"}
                 type="button"
                 onClick={() => {
+                  if (loc.code !== "EN" && loc.code !== "UR") return;
                   setLocale(loc.code);
                   setLangOpen(false);
                   triggerRef.current?.focus();
@@ -66,7 +68,7 @@ export function LanguageSelector({ locale, setLocale }: { locale: LocaleCode; se
                 }`}
               >
                 <span>{loc.label}</span>
-                <span className="text-[10px] text-muted">{loc.code}</span>
+                <span className="text-[10px] text-muted">{loc.code === "EN" || loc.code === "UR" ? loc.code : "Coming soon ✨"}</span>
               </button>
             ))}
           </motion.div>

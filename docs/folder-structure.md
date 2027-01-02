@@ -94,3 +94,12 @@ flowchart TD
 The five previous services were placeholder-only and are replaced by `services/api` and `services/ai-worker`. Historical source remains available in Git. Kubernetes and old Azure IaC/CD examples are inactive. No cloud resource provisioned.
 
 See [API workspace](../services/api/README.md), [AI worker](../services/ai-worker/README.md), [infra](../infra/README.md) and [ADR 0002](adr/0002-workspace-structure.md).
+
+## Phase 6 additions
+
+- apps/web/src/app/{login,register,forgot-password,reset-password,account,auth/confirm,help,help/rules} — App Router entry points.
+- features/auth — isolated form, validation, profile, server action and account UI modules.
+- features/help — topic data, help centre and styles; features/locale — core bilingual provider and text component.
+- src/lib/supabase and src/proxy.ts — cookie-bound client, config and session refresh.
+- database/supabase/migrations/20270102015502_account_profiles.sql and database/tests/account-rls.sql — applied schema and rollback-only authorization test.
+- apps/web/tests/account-help-smoke.sh — local production account/help/locale checks.

@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { LocaleProvider } from "@/features/locale/locale-provider";
+import { AccountLink, GuestAccountLink } from "@/components/layout/navigation/account-link";
+import { HomeTour } from "@/features/home/components/home-tour";
 import { Space_Grotesk, Manrope, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navigation";
@@ -48,14 +52,14 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${manrope.variable} ${notoUrdu.variable}`}
     >
       <body className="min-h-screen bg-canvas text-ink">
-        <MotionProvider>
+        <LocaleProvider><MotionProvider>
           <MarketplaceProvider>
             <a className="skip-link" href="#main-content">Skip to main content</a>
-            <Navbar />
+            <Navbar account={<Suspense fallback={<GuestAccountLink/>}><AccountLink/></Suspense>} />
             <main id="main-content">{children}</main>
-            <SiteFooter />
+            <SiteFooter /><HomeTour/>
           </MarketplaceProvider>
-        </MotionProvider>
+        </MotionProvider></LocaleProvider>
       </body>
     </html>
   );

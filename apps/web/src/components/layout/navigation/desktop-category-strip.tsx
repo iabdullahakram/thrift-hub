@@ -1,4 +1,5 @@
 "use client";
+import { Localized } from "@/features/locale/localized";
 
 import Link from "next/link";
 import { CaretDown } from "@phosphor-icons/react";
@@ -15,7 +16,7 @@ export function DesktopCategoryStrip({ activeId, setActiveId }: { activeId: stri
         const active = activeId === category.id;
         return <Link href={category.href} key={category.id} className="nav-category" data-active={active} onMouseEnter={() => setActiveId(category.id)} onFocus={() => setActiveId(category.id)} onClick={() => setActiveId(null)} aria-expanded={active} aria-controls={active ? "desktop-category-preview" : undefined}>
           {active && <motion.span layoutId="market-category-highlight" className="category-highlight" transition={reduced ? {duration:0} : {type:"spring",stiffness:390,damping:34}} />}
-          <span className="category-label"><Icon size={19} weight="duotone" aria-hidden="true" />{category.label}<CaretDown size={11} weight="bold" className="category-caret" aria-hidden="true" /></span>
+          <span className="category-label"><Icon size={19} weight="duotone" aria-hidden="true" /><Localized en={category.label}/><CaretDown size={11} weight="bold" className="category-caret" aria-hidden="true" /></span>
         </Link>;
       })}
     </div>

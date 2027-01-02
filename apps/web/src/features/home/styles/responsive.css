@@ -6,7 +6,7 @@
 }
 @media (max-width: 900px) {
   .story-shell { width: calc(100% - 36px); }
-  .hero-section { grid-template-columns: minmax(0,1fr); padding-block: 34px 40px; }
+  .hero-section { grid-template-columns: minmax(0,1fr); padding-block: 19px 32px; }
   .hero-copy h1 { font-size: clamp(3.7rem, 8.5vw, 6rem); }
   .hero-photo-large { min-height: 370px; }
   .hero-side { grid-template-rows: 1.1fr .9fr; }
@@ -20,7 +20,7 @@
   .story-shell { width: calc(100% - 28px); }
   .story-shell section { scroll-margin-top: 1rem; }
   .story-shell h2 { font-size: clamp(1.9rem, 7.4vw, 2.85rem); }
-  .hero-section { gap: 26px; padding-block: 27px 35px; }
+  .hero-section { gap: 26px; padding-block: 15px 28px; }
   .hero-copy h1 { font-size: clamp(3.05rem, 12vw, 4.65rem); margin-block: 15px; }
   .hero-intro { font-size: .9375rem; }
   .hero-actions { gap: 8px; margin-top: 20px; }

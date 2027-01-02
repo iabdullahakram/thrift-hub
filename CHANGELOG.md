@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — Authentication, accounts, guidance and Urdu interface (Phase 6)
+- Connected the authorized free Supabase Mumbai project. Added pinned Supabase SSR and JavaScript clients, session cookie refresh proxy, email/password registration and login, confirmation callback, password reset, server-verified profile/account page and sign-out. Buyer and seller are self-selected account preferences, not elevated privileges.
+- Applied the owner-only profile migration and verified rollback-only RLS checks; no service-role key, real customer data or paid provisioning. Hosted Auth settings confirm email registration and confirmation requirement. Public transactional email delivery and successful confirmation/password recovery need authorized inbox testing and production SMTP configuration.
+- Added help centre, marketplace rules, project GitHub connection, navigation-specific animated tour, compact homepage hero, photographic search suggestions, account indicator and mobile account links. English and Urdu core controls/help/forms translated and locale preference retained; other languages are disabled as coming soon. Detailed listing descriptions and some copy remain English.
+- Lint, type-check, build and all three browser smoke suites passed; RLS test passed, security/performance advisors returned no lints, and no synthetic records persist. Recorded verification and limitations in docs/testing.md and docs/authentication.md.
+
 ## 2027-01-02 — Marketplace catalog, product detail and navigation (Phase 5)
 - Added /explore with URL-based search, condition/category/price/saved filters, sorting, empty states, loading skeleton and a mobile filter drawer. Eight concept listings preserve equal new and pre-loved representation.
 - Added eight /product/[id] routes, metadata, breadcrumbs, photo crop/enlarge, labeled headphone 3D photo simulation, sample condition report, related finds and visit-only bag/saved actions. Shared data, cards, root provider and footer connect the homepage and marketplace.

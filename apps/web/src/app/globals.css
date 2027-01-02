@@ -6,6 +6,10 @@
 @import "../styles/market-navigation.css";
 @import "../styles/market-page.css";
 @import "../styles/site-footer.css";
+@import "../styles/site-tour.css";
+@import "../styles/phase6-navigation.css";
+@import "../features/auth/styles/auth.css";
+@import "../features/help/styles/help.css";
 @import "../features/marketplace/styles/product-card.css";
 @import "../features/catalog/styles/catalog.css";
 @import "../features/product-detail/styles/product-detail.css";

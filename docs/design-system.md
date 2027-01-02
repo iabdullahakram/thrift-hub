@@ -170,3 +170,7 @@ Proposed engagement: concise editorial landing, equal pathways, curated collecti
 - Navigation microinteractions: spring sliding route/hover markers, caret rotation, subtle mega panel entrance/crossfade, directional link motion, responsive focus/press feedback. Catalog updates animate briefly without hiding content; product detail crop/tilt and native dialogs have reduced-motion alternatives.
 - Filter controls carry pressed states; fieldsets and landmarks provide context; search, bag, gallery and filters expose descriptive labels. Touch controls stay visible on mobile. RTL layout support is retained, not full translation.
 - Saved and demo bag state share a root client provider and reset on full reload. Catalog filter/sort/search state is in URL query parameters; no API, persistent storage or checkout. All product descriptions and condition details are illustrative.
+
+## Phase 6 — Account and help composition
+
+Auth and help pages reuse forest/cream/lime/coral, Space Grotesk/Manrope and Noto Nastaliq Urdu. Radio-card selection, password reveal, form focus, progress feedback, animated topic accordions, navigation spotlight and photographic search suggestions follow reduced-motion preferences. English/Urdu core navigation, help/rules, auth fields, hero and catalog controls switch using a local locale provider and a persisted preference; Urdu uses RTL. Other language entries are disabled/coming soon. Product content and some long-form text still need translation; do not claim full localization.

@@ -5,7 +5,6 @@ import { TrustSection } from "./trust-section";
 import { ExperienceSection } from "./experience-section";
 import { SellerCta } from "./seller-cta";
 import { GuideSection } from "./guide-section";
-import { HomeTour } from "./home-tour";
 
 export function HomeContent() {
   return (
@@ -18,7 +17,6 @@ export function HomeContent() {
         <TrustSection />
         <SellerCta />
       </div>
-      <HomeTour />
     </>
   );
 }

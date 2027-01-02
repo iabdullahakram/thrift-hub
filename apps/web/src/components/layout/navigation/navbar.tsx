@@ -1,8 +1,6 @@
 "use client";
-
-import { useEffect, useState } from "react";
-import { LOCALES } from "./data/locales";
-import type { LocaleCode } from "./types/navigation";
+import { useState, type ReactNode } from "react";
+import { useLocale } from "@/features/locale/locale-provider";
 import { GlobalSearch } from "./global-search";
 import { MegaMenu } from "./mega-menu";
 import { BrandLink } from "./brand-link";
@@ -13,25 +11,7 @@ import { SavedLink } from "./saved-link";
 import { SellLink } from "./sell-link";
 import { MobileMenuButton } from "./mobile-menu-button";
 import { MobileDrawer } from "./mobile-drawer";
-
-export function Navbar() {
-  const [locale, setLocale] = useState<LocaleCode>("EN");
-  const [mobileOpen, setMobileOpen] = useState(false);
-  useEffect(() => {
-    const selected = LOCALES.find((item) => item.code === locale) ?? LOCALES[0];
-    document.documentElement.dir = selected.dir;
-    document.documentElement.lang = selected.code.toLowerCase();
-  }, [locale]);
-  return (
-    <header id="market-navigation" className="market-header">
-      <div className="nav-main">
-        <BrandLink />
-        <PrimaryNav />
-        <div className="nav-search"><GlobalSearch /></div>
-        <div className="nav-actions"><LanguageSelector locale={locale} setLocale={setLocale} /><SavedLink /><CartLink /><SellLink /><MobileMenuButton mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} /></div>
-      </div>
-      <MegaMenu />
-      <MobileDrawer mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-    </header>
-  );
+export function Navbar({account}:{account:ReactNode}) {
+ const {locale,setLocale}=useLocale(),[mobileOpen,setMobileOpen]=useState(false);
+ return <header id="market-navigation" className="market-header"><div className="nav-main"><BrandLink/><PrimaryNav/><div id="nav-search" className="nav-search"><GlobalSearch/></div><div className="nav-actions"><div id="nav-language"><LanguageSelector locale={locale} setLocale={setLocale}/></div><SavedLink/><CartLink/><div id="nav-account-target">{account}</div><SellLink/><div id="nav-menu-target"><MobileMenuButton mobileOpen={mobileOpen} setMobileOpen={setMobileOpen}/></div></div></div><MegaMenu/><MobileDrawer mobileOpen={mobileOpen} setMobileOpen={setMobileOpen}/></header>;
 }

@@ -3,12 +3,14 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { ArrowUpRight, Compass, Heart, House, Question, Storefront, X } from "@phosphor-icons/react";
 import Link from "next/link";
+import { useLocale } from "@/features/locale/locale-provider";
 import { Dialog } from "@/components/ui/dialog";
 import { IconButton } from "@/components/ui/icon-button";
 import { MEGA_CATEGORIES } from "./data/categories";
 import { ICON_MAP } from "./data/category-icons";
 
 export function MobileDrawer({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileOpen: Dispatch<SetStateAction<boolean>> }) {
+  const {t}=useLocale();
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1150px)");
     const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false); };
@@ -18,12 +20,12 @@ export function MobileDrawer({ mobileOpen, setMobileOpen }: { mobileOpen: boolea
   const close = () => setMobileOpen(false);
   return (
     <Dialog id="mobile-menu" open={mobileOpen} onOpenChange={setMobileOpen} placement="drawer" labelledBy="mobile-menu-title">
-      <div className="catalog-drawer-top"><h2 id="mobile-menu-title">Explore Thrift Hub</h2><IconButton aria-label="Close menu" onClick={close}><X size={20} aria-hidden="true" /></IconButton></div>
+      <div className="catalog-drawer-top"><h2 id="mobile-menu-title">{t("Explore Thrift Hub")}</h2><IconButton aria-label="Close menu" onClick={close}><X size={20} aria-hidden="true" /></IconButton></div>
       <div className="drawer-main-links">
-        {[{href:"/",label:"Discover",icon:House},{href:"/explore",label:"Explore all finds",icon:Compass},{href:"/explore?saved=1",label:"Saved finds",icon:Heart},{href:"/#guides",label:"Guides",icon:Question},{href:"/#sell",label:"Start selling",icon:Storefront}].map(({href,label,icon:Icon}) => <Link href={href} key={href} onClick={close}><Icon size={23} weight="duotone" aria-hidden="true" />{label}<ArrowUpRight size={17} aria-hidden="true" /></Link>)}
+        {[{href:"/",label:"Discover",icon:House},{href:"/explore",label:"Explore all finds",icon:Compass},{href:"/explore?saved=1",label:"Saved finds",icon:Heart},{href:"/account",label:"Account",icon:House},{href:"/help",label:"Help & rules",icon:Question},{href:"/#sell",label:"Start selling",icon:Storefront}].map(({href,label,icon:Icon}) => <Link href={href} key={href} onClick={close}><Icon size={23} weight="duotone" aria-hidden="true" />{t(label)}<ArrowUpRight size={17} aria-hidden="true" /></Link>)}
       </div>
-      <h3 className="drawer-category-title">Shop by category</h3>
-      <div className="drawer-category-grid">{MEGA_CATEGORIES.slice(1).map((category) => { const Icon = ICON_MAP[category.iconName]; return <Link href={category.href} key={category.id} onClick={close}><Icon size={22} weight="duotone" aria-hidden="true" />{category.label}</Link>; })}</div>
+      <h3 className="drawer-category-title">{t("Shop by category")}</h3>
+      <div className="drawer-category-grid">{MEGA_CATEGORIES.slice(1).map((category) => { const Icon = ICON_MAP[category.iconName]; return <Link href={category.href} key={category.id} onClick={close}><Icon size={22} weight="duotone" aria-hidden="true" />{t(category.label)}</Link>; })}</div>
     </Dialog>
   );
 }
