@@ -11,3 +11,7 @@ Hosted migration 20270102015502_account_profiles applied to the authorized free 
 ## Phase 7 — Seller Studio
 
 Phase 7: seller listing migration and rollback-only owner/public RLS smoke test. Private listing-media bucket, no production test records. See [Seller Studio](../docs/seller-studio.md).
+
+## Phase 8 — AI 3D visualization
+
+Phase 8: listing_3d_jobs migration and rollback RLS test, private listing-models bucket with worker-only writes and owner/public approval-based reads.

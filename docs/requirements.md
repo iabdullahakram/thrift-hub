@@ -65,3 +65,7 @@ FR-01: Registration, sign-in, confirmation callback, recovery and session-protec
 ## Phase 7 — Seller Studio
 
 Seller listing lifecycle and original photo management are implemented for the pilot (draft, publish, unpublish, archive, owner preview). Public dynamic seller inventory is implemented; authenticated positive acceptance remains pending. Condition report is seller-entered; AI condition analysis, order/payment workflows, moderation and persistence of saved items remain planned.
+
+## Phase 8 — AI 3D visualization
+
+FR-08 actual GLB viewer and seller approval implemented for pilot; one-job worker and free adapter implemented, but fresh authenticated end-to-end generation remains an acceptance gate.

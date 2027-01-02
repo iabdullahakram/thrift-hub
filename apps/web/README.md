@@ -41,3 +41,7 @@ Copy .env.example to .env.local and configure the project URL, publishable key a
 ## Phase 7 — Seller Studio
 
 Phase 7 routes /seller, /seller/listings/new, /seller/listings/[id] and /listing/[id]. Run seller-smoke.sh after a production build with Supabase environment configured. See [seller studio](../../docs/seller-studio.md).
+
+## Phase 8 — AI 3D visualization
+
+Phase 8 adds optional lazy GLB viewer and seller reconstruction queue within existing routes. Test with viewer-smoke.sh and a permissioned local GLB.

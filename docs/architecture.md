@@ -36,3 +36,7 @@ Supabase Auth owns email/password credentials and sessions. Next.js Server Actio
 ## Phase 7 — Seller Studio
 
 Phase 7 adds Supabase seller-owned listings and private media storage with RLS; public reads only published records, server actions validate updates, and the homepage/catalog use dedicated live inventory sections. See [seller studio](seller-studio.md).
+
+## Phase 8 — AI 3D visualization
+
+Phase 8 adds a separate operator-triggered Python worker, private job metadata and GLB Storage, seller approval and a lazy buyer WebGL component. See [3D visualization](3d-visualization.md).

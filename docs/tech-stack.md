@@ -77,3 +77,7 @@ Pinned @supabase/ssr 0.12.7 and @supabase/supabase-js 2.121.0; lockfile updated.
 ## Phase 7 — Seller Studio
 
 Phase 7 uses existing Next.js, Supabase PostgreSQL, Storage and SSR client, and Framer Motion; no new dependencies.
+
+## Phase 8 — AI 3D visualization
+
+Added exact @google/model-viewer 4.4.0 and compatible three 0.183.0, lazy in browser. Optional Python provider dependencies gradio-client 2.7.2 and Pillow 13.0.0.

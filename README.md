@@ -122,5 +122,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - [ ] Public SMTP, redirect settings and complete authentication acceptance
 - [ ] Core API, live catalog and data model
 - [x] Seller studio and seller-owned product listing management (pilot) — [workflow & evidence](docs/seller-studio.md)
-- [ ] 3D, commerce and trust
+- [x] 3D visualization pilot pipeline and buyer viewer — [workflow & limitations](docs/3d-visualization.md)
+- [ ] Authenticated provider generation and seller acceptance
+- [ ] Commerce and trust
 - [ ] Visual search, cloud deployment, testing and submission
