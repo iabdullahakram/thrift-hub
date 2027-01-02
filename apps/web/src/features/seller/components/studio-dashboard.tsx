@@ -1,0 +1,15 @@
+import Link from "next/link";
+import { ArrowUpRight,Plus,Storefront,Archive,Package,CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { Localized } from "@/features/locale/localized";
+import { requireSeller,signPhotos } from "../lib/server";
+import type { Listing } from "../lib/listings";
+import { ListingCard } from "./listing-card";
+export async function StudioDashboard(){
+ const {client,user}=await requireSeller();
+ const {data,error}=await client.from("listings").select("*").eq("seller_id",user.id).order("created_at",{ascending:false}).limit(100);
+ const listings=(data??[]) as Listing[];
+ const photos=await signPhotos(client,listings.flatMap(l=>l.photo_paths.slice(0,1)));
+ let i=0;
+ const counts=[{label:"Draft",value:listings.filter(l=>l.status==="draft").length,icon:Package},{label:"Published",value:listings.filter(l=>l.status==="published").length,icon:CheckCircle},{label:"Archived",value:listings.filter(l=>l.status==="archived").length,icon:Archive}];
+ return <div className="market-page studio-page"><header className="studio-hero" id="studio-overview"><div><p className="eyebrow"><span className="eyebrow-line"/><Localized en="SELLER STUDIO" ur="فروخت کنندہ اسٹوڈیو"/></p><h1><Localized en="Give good things a new home." ur="اچھی چیزوں کو نیا گھر دیں۔"/></h1><p><Localized en="Manage your listings, original photos and publication in one place." ur="اپنی اشیا، اصل تصاویر اور اشاعت ایک جگہ سنبھالیں۔"/></p><Link href="/seller/listings/new" className="ui-button" data-variant="highlight" id="studio-create"><Plus size={21}/><Localized en="Create listing"/> <ArrowUpRight size={18}/></Link></div><div className="studio-hero-art"><Storefront size={110} weight="duotone" aria-hidden="true"/></div></header><div className="studio-metrics">{counts.map(({label,value,icon:Icon})=><div key={label}><Icon size={25} weight="duotone"/><span><Localized en={label}/></span><strong>{value}</strong></div>)}</div><section id="studio-listings"><div className="studio-section-heading"><h2><Localized en="Your listings" ur="آپ کی اشیا"/></h2><span><Localized en="Up to 100 most recent listings" ur="تازہ ترین سو اشیا تک"/></span></div>{error?<p className="auth-feedback" role="alert"><Localized en="Unable to load listings. Try again later." ur="اشیا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔"/></p>:listings.length?<div className="studio-listing-grid">{listings.map(l=><ListingCard key={l.id} listing={l} photo={l.photo_paths.length?photos[i++]:undefined} owner/>)}</div>:<div className="studio-empty"><Package size={48} weight="duotone"/><h3><Localized en="Your first listing starts here." ur="اپنی پہلی چیز یہاں درج کریں۔"/></h3><p><Localized en="Create a private draft, add original photos and publish when ready." ur="نجی مسودہ بنائیں، اصل تصاویر شامل کریں اور تیار ہونے پر شائع کریں۔"/></p><Link href="/seller/listings/new" className="ui-button" data-variant="primary"><Localized en="Create listing"/> <Plus size={19}/></Link></div>}</section><Link className="catalog-text-link" href="/help#selling"><Localized en="Seller guidance" ur="فروخت کنندہ کی رہنمائی"/> <ArrowUpRight size={18}/></Link></div>
+}

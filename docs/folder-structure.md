@@ -103,3 +103,7 @@ See [API workspace](../services/api/README.md), [AI worker](../services/ai-worke
 - src/lib/supabase and src/proxy.ts — cookie-bound client, config and session refresh.
 - database/supabase/migrations/20270102015502_account_profiles.sql and database/tests/account-rls.sql — applied schema and rollback-only authorization test.
 - apps/web/tests/account-help-smoke.sh — local production account/help/locale checks.
+
+## Phase 7 — Seller Studio
+
+Phase 7 adds `apps/web/src/features/seller/{components,lib,styles}`, `app/seller/listings/{new,[id]}`, `app/listing/[id]`, and the seller migration and SQL test under `database/`. The guide is located under the existing home feature and shared site-tour stylesheet.

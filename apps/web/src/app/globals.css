@@ -10,6 +10,7 @@
 @import "../styles/phase6-navigation.css";
 @import "../features/auth/styles/auth.css";
 @import "../features/help/styles/help.css";
+@import "../features/seller/styles/studio.css";
 @import "../features/marketplace/styles/product-card.css";
 @import "../features/catalog/styles/catalog.css";
 @import "../features/product-detail/styles/product-detail.css";

@@ -1,4 +1,5 @@
 "use client";
+import { Localized } from "@/features/locale/localized";
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { TrustStep } from "../data/trust-steps";
@@ -22,8 +23,8 @@ export function TrustStepCard({ step, index }: { step: TrustStep; index: number 
       <div className={`step-icon ${step.accent}`}>
         <StepIcon aria-hidden="true" size={25} weight="duotone" />
       </div>
-      <h3>{step.title}</h3>
-      <p>{step.description}</p>
+      <h3><Localized en={step.title}/></h3>
+      <p><Localized en={step.description}/></p>
     </motion.article>
   );
 }

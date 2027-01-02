@@ -35,3 +35,7 @@ Keep email confirmation enabled. Set the project password minimum to 12 characte
 - RLS smoke test passed against hosted project using synthetic rows rolled back in a transaction. Invalid sign-in and guest access verified; successful signup/confirmation, actual sign-out and password recovery are awaiting user inbox testing. Full security audit remains pending.
 
 The hosted project is an academic development environment, not a production service. Monitor free-tier usage; no paid plan, SMTP service or cloud deployment was provisioned.
+
+## Phase 7 — Seller Studio
+
+Seller Studio uses a verified session and seller account preference. Buyer accounts redirect to Account; unauthenticated routes redirect to Login. See [seller studio](seller-studio.md).

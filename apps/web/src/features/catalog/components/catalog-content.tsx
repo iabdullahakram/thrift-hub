@@ -46,24 +46,24 @@ export function CatalogContent() {
           <Button type="submit">{t("Search")} <ArrowUpRight size={15} aria-hidden="true" /></Button>
         </form>
         <div className="catalog-result-meta">
-          <h2 id="catalog-results-heading" role="status">{visible.length} {visible.length === 1 ? "find" : "finds"}{filters.q ? ` for “${filters.q}”` : ""}</h2>
+          <h2 id="catalog-results-heading" role="status">{visible.length} {t(visible.length === 1 ? "find" : "finds")}{filters.q ? ` for “${filters.q}”` : ""}</h2>
           <label>{t("Sort")} <select aria-label="Sort products" value={filters.sort} onChange={(event) => update({ sort: event.target.value as CatalogSort })}><option value="featured">{t("Featured")}</option><option value="price-low">{t("Price: low to high")}</option><option value="price-high">{t("Price: high to low")}</option><option value="name">{t("Name: A–Z")}</option></select></label>
         </div>
         {activeCount > 0 && <div className="catalog-active-filters" aria-label="Active filters">
           {filters.q && <button onClick={() => update({ q: "" })} type="button">{filters.q}<X size={14} aria-hidden="true" /></button>}
-          {filters.condition !== "all" && <button onClick={() => update({ condition: "all" })} type="button">{filters.condition === "new" ? "New" : "Pre-loved"}<X size={14} aria-hidden="true" /></button>}
+          {filters.condition !== "all" && <button onClick={() => update({ condition: "all" })} type="button">{t(filters.condition === "new" ? "New" : "Pre-loved")}<X size={14} aria-hidden="true" /></button>}
           {filters.category && <button onClick={() => update({ category: "" })} type="button">{catalogCategories.find((category) => category.id === filters.category)?.label}<X size={14} aria-hidden="true" /></button>}
           {filters.maxPrice && <button onClick={() => update({ maxPrice: "" })} type="button">≤ PKR {Number(filters.maxPrice).toLocaleString("en-PK")}<X size={14} aria-hidden="true" /></button>}
-          {filters.saved && <button onClick={() => update({ saved: false })} type="button">Saved only<X size={14} aria-hidden="true" /></button>}
+          {filters.saved && <button onClick={() => update({ saved: false })} type="button">{t("Saved only")}<X size={14} aria-hidden="true" /></button>}
           <button className="clear-active" onClick={reset} type="button">{t("Clear all")}</button>
         </div>}
         {visible.length ? <motion.div className="catalog-grid" key={catalogHref(filters)} initial={reduced ? false : { opacity: .76, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .22 }}>{visible.map((product) => <ProductCard key={product.id} item={product} />)}</motion.div> :
-          <div className="catalog-empty"><MagnifyingGlass size={44} weight="duotone" aria-hidden="true" /><h3>No finds just yet.</h3><p>Try another search or clear the filters. The current catalog contains only eight sample listings.</p><Button onClick={reset} variant="highlight">Reset filters</Button></div>}
-        <p className="catalog-note">Illustrative product photographs, sample prices and fictional sellers. No live inventory or payments.</p>
+          <div className="catalog-empty"><MagnifyingGlass size={44} weight="duotone" aria-hidden="true" /><h3>{t("No finds just yet.")}</h3><p>{t("Try another search or clear the filters. The current catalog contains only eight sample listings.")}</p><Button onClick={reset} variant="highlight">{t("Reset filters")}</Button></div>}
+        <p className="catalog-note">{t("Illustrative product photographs, sample prices and fictional sellers. No live inventory or payments.")}</p>
       </section>
       <Dialog id="catalog-filter-drawer" open={drawer} onOpenChange={setDrawer} placement="drawer" labelledBy="catalog-filter-title">
-        <div className="catalog-drawer-top"><h2 id="catalog-filter-title">Refine your finds</h2><IconButton aria-label="Close filters" onClick={() => setDrawer(false)}><X size={20} aria-hidden="true" /></IconButton></div>
-        {panel}<Button className="catalog-drawer-apply" onClick={() => setDrawer(false)}>Show {visible.length} finds</Button>
+        <div className="catalog-drawer-top"><h2 id="catalog-filter-title">{t("Refine your finds")}</h2><IconButton aria-label="Close filters" onClick={() => setDrawer(false)}><X size={20} aria-hidden="true" /></IconButton></div>
+        {panel}<Button className="catalog-drawer-apply" onClick={() => setDrawer(false)}>{t("Show","دکھائیں")} {visible.length} {t("finds")}</Button>
       </Dialog>
     </div>
   );

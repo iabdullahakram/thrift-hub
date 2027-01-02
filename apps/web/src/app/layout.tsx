@@ -57,7 +57,7 @@ export default function RootLayout({
             <a className="skip-link" href="#main-content">Skip to main content</a>
             <Navbar account={<Suspense fallback={<GuestAccountLink/>}><AccountLink/></Suspense>} />
             <main id="main-content">{children}</main>
-            <SiteFooter /><HomeTour/>
+            <SiteFooter /><Suspense fallback={null}><HomeTour/></Suspense>
           </MarketplaceProvider>
         </MotionProvider></LocaleProvider>
       </body>

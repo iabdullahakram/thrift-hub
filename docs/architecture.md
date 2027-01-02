@@ -32,3 +32,7 @@ The shared root layout mounts the navigation, footer, motion provider and visit-
 ## Phase 6 — Identity boundary
 
 Supabase Auth owns email/password credentials and sessions. Next.js Server Actions handle credentials, callback exchanges PKCE code or an allow-listed token hash, and Proxy refreshes cookies; protected account reads and mutations check getUser server-side. Session-dependent navigation is streamed behind Suspense, not shared-cached. Public profile rows are keyed to auth.users.id; RLS and column privileges enforce owner-only access. Buyer/seller metadata is only a display preference and never an admin claim. Future seller authorization/inventory must be server-enforced. No server secret key is required. See [authentication setup](authentication.md).
+
+## Phase 7 — Seller Studio
+
+Phase 7 adds Supabase seller-owned listings and private media storage with RLS; public reads only published records, server actions validate updates, and the homepage/catalog use dedicated live inventory sections. See [seller studio](seller-studio.md).

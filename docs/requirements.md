@@ -61,3 +61,7 @@ No requirement is fully accepted as a production implementation on this evidence
 ## Phase 6 requirement progress — 2027-01-02
 
 FR-01: Registration, sign-in, confirmation callback, recovery and session-protected account/profile implementation connected to hosted Supabase. Owner-only profile isolation and guest denial tested. Positive email confirmation, signed-in profile/persistence and recovery acceptance require real authorized inbox testing. FR-04: buyer/seller account preference and guidance implemented; storefront, seller listing workflows and server-side seller capabilities remain planned. No administrative roles granted. Language support: English and Urdu core controls/help/forms; full translation and other languages pending.
+
+## Phase 7 — Seller Studio
+
+Seller listing lifecycle and original photo management are implemented for the pilot (draft, publish, unpublish, archive, owner preview). Public dynamic seller inventory is implemented; authenticated positive acceptance remains pending. Condition report is seller-entered; AI condition analysis, order/payment workflows, moderation and persistence of saved items remain planned.

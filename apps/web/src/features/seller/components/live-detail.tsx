@@ -1,0 +1,15 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft,ImageSquare,ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { createClient } from "@/lib/supabase/server";
+import { Localized } from "@/features/locale/localized";
+import { signPhotos } from "../lib/server";
+import { isListingId,categories,type Listing } from "../lib/listings";
+export async function LiveDetail({id}:{id:string}){
+ if(!isListingId(id))notFound();
+ const client=await createClient();if(!client)notFound();
+ const {data,error}=await client.from("listings").select("*").eq("id",id).maybeSingle();if(error||!data)notFound();
+ const listing=data as Listing;const urls=await signPhotos(client,listing.photo_paths);
+ return <div className="market-page studio-page"><nav className="market-breadcrumb"><Link href="/explore"><ArrowLeft size={18}/> <Localized en="Explore"/></Link><span>/</span><span>{listing.title}</span></nav>{listing.status!=="published"&&<p className="auth-feedback" data-success="true"><Localized en="Private owner preview — not visible in the public marketplace." ur="نجی پیش نظارہ — عوامی مارکیٹ میں نظر نہیں آتا۔"/></p>}<div className="live-detail-grid"><section className="live-detail-photos" id="live-detail-photos">{urls.some(Boolean)?urls.map((url,i)=>url?<div key={i} className="live-detail-photo"><Image src={url} alt={listing.title} fill unoptimized sizes="(max-width: 800px) 95vw, 650px"/></div>:null):<div className="live-detail-photo"><ImageSquare size={60}/></div>}</section><section className="studio-panel" id="live-detail-info"><span className="studio-status" data-status={listing.condition}><Localized en={listing.condition==="new"?"New":"Pre-loved"}/></span><p className="catalog-note"><Localized en={categories.find(c=>c.id===listing.category)?.label??listing.category}/></p><h1>{listing.title}</h1><strong className="live-detail-price">PKR {listing.price_pkr.toLocaleString("en-PK")}</strong><p>{listing.stock} <Localized en="in stock" ur="دستیاب"/></p><h2><Localized en="Description" ur="تفصیل"/></h2><p className="listing-user-text">{listing.description||"—"}</p><h2><Localized en="Condition report" ur="حالت کی رپورٹ"/></h2><p className="listing-user-text">{listing.condition_notes||"—"}</p><div className="studio-hint"><ShieldCheck size={25}/><Localized en="Seller-provided information; not independently verified. Orders and payments are not enabled." ur="فروخت کنندہ کی فراہم کردہ غیر تصدیق شدہ معلومات؛ آرڈر اور ادائیگی فعال نہیں۔"/></div></section></div></div>
+}

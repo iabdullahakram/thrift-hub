@@ -37,3 +37,7 @@ Run `pnpm --filter web dev` from the repository root. Build first, then run `bas
 ## Phase 6 accounts and guidance
 
 Copy .env.example to .env.local and configure the project URL, publishable key and SITE_URL. The existing Ubuntu workspace has a local ignored configuration. New routes: /login, /register, /forgot-password, /reset-password, /account, /auth/confirm, /help and /help/rules. See [authentication setup](../../docs/authentication.md) for redirects, email restrictions and verification. Run bash apps/web/tests/account-help-smoke.sh after a production build from the repo root.
+
+## Phase 7 — Seller Studio
+
+Phase 7 routes /seller, /seller/listings/new, /seller/listings/[id] and /listing/[id]. Run seller-smoke.sh after a production build with Supabase environment configured. See [seller studio](../../docs/seller-studio.md).

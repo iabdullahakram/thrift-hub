@@ -73,3 +73,7 @@ Existing Next.js App Router static route generation (eight sample product IDs), 
 ## Phase 6 authentication and UI
 
 Pinned @supabase/ssr 0.12.7 and @supabase/supabase-js 2.121.0; lockfile updated. Existing Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3 and Framer Motion unchanged. Existing ESLint 10 vs compatibility ranges in eslint-plugin-import/jsx-a11y/react is still reported by pnpm peers check; lint, type-check and build run successfully. Supabase Postgres 17 free project (ap-south-1); authenticated RLS profile table. No service-role or secret key is required. No additional animation or i18n package.
+
+## Phase 7 — Seller Studio
+
+Phase 7 uses existing Next.js, Supabase PostgreSQL, Storage and SSR client, and Framer Motion; no new dependencies.

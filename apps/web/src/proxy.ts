@@ -5,7 +5,7 @@ import { supabaseConfig } from "@/lib/supabase/config";
 export async function proxy(request: NextRequest) {
   const config = supabaseConfig();
   let response = NextResponse.next({ request });
-  const privateRoute = /^\/(account|auth|login|register|forgot-password|reset-password)(\/|$)/.test(request.nextUrl.pathname);
+  const privateRoute = /^\/(seller|account|auth|login|register|forgot-password|reset-password)(\/|$)/.test(request.nextUrl.pathname);
   if (config && request.cookies.getAll().some(({ name }) => name.startsWith("sb-"))) {
     const supabase = createServerClient(config.url, config.key, {
       cookies: {

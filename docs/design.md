@@ -54,3 +54,7 @@ The catalog uses a forest editorial banner, cream filter surface, lime active co
 ## Phase 6 — Authentication and navigation confidence
 
 Journey: sign in / register (buyer or seller preference) → confirm email → account and profile settings; forgot/reset password → authenticated password update. Account UI uses product photography, clear mode choices, labeled fields, reveal-password control and pending/feedback states. The help centre provides animated expandable navigation, buying, selling, account security, accessibility and AI guidance, plus marketplace rules and a verified project link. The global navigation tour only highlights search, categories, language, account/menu, help and footer; it is replayable across routes. Homepage hero top spacing reduced. Search now uses product photo suggestions and actual collection/help destinations, with future visual search clearly labeled.
+
+## Phase 7 — Seller Studio
+
+Phase 7 includes a forest/cream seller workspace, status panels, photo gallery, and contextual anchored onboarding. The guide selects actual visible route controls with an arrow, scroll tracking, mobile fallback and reduced-motion support.

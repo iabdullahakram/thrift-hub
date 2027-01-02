@@ -1,4 +1,5 @@
 "use client";
+import { Localized } from "@/features/locale/localized";
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, CaretDown, Compass, Camera, Handbag, MagnifyingGlass } from "@phosphor-icons/react";
@@ -24,10 +25,10 @@ export function GuideSection() {
   return (
     <section id="guides" className="guide-section" aria-labelledby="guide-title">
       <div className="guide-intro">
-        <p className="eyebrow"><span className="eyebrow-line" /> THE GOOD GUIDE</p>
-        <h2 id="guide-title">A little know-how.<br /> A better find.</h2>
-        <p>New to Thrift Hub? Learn the small details that make buying and selling more confident.</p>
-        <Button variant="highlight" onClick={() => window.dispatchEvent(new Event(TOUR_EVENT))}><Compass size={20} aria-hidden="true" /> Take the site tour <ArrowUpRight data-motion="directional" size={16} aria-hidden="true" /></Button>
+        <p className="eyebrow"><span className="eyebrow-line" /> <Localized en="THE GOOD GUIDE" ur="بہترین رہنمائی"/></p>
+        <h2 id="guide-title"><Localized en="A little know-how." ur="تھوڑی سی معلومات۔"/><br /> <Localized en="A better find." ur="بہتر انتخاب۔"/></h2>
+        <p><Localized en="New to Thrift Hub? Learn the small details that make buying and selling more confident." ur="تھرفٹ ہب پر نئے ہیں؟ اعتماد کے ساتھ خریدنے اور فروخت کرنے کے طریقے سیکھیں۔"/></p>
+        <Button variant="highlight" onClick={() => window.dispatchEvent(new Event(TOUR_EVENT))}><Compass size={20} aria-hidden="true" /> <Localized en="Take the site tour" ur="ویب سائٹ کی رہنمائی دیکھیں"/> <ArrowUpRight data-motion="directional" size={16} aria-hidden="true" /></Button>
       </div>
       <div className="guide-list">
         {guides.map((guide) => {
@@ -35,10 +36,10 @@ export function GuideSection() {
           const Icon = guide.icon;
           return (
             <article id={`guide-${guide.id}`} className="guide-item" key={guide.id} data-open={open}>
-              <h3><button type="button" aria-expanded={open} aria-controls={`guide-panel-${guide.id}`} onClick={() => setExpanded(open ? null : guide.id)}><span className="guide-icon"><Icon size={23} aria-hidden="true" weight="duotone" /></span><span>{guide.title}</span><CaretDown className="guide-caret" aria-hidden="true" size={19} /></button></h3>
+              <h3><button type="button" aria-expanded={open} aria-controls={`guide-panel-${guide.id}`} onClick={() => setExpanded(open ? null : guide.id)}><span className="guide-icon"><Icon size={23} aria-hidden="true" weight="duotone" /></span><span><Localized en={guide.title}/></span><CaretDown className="guide-caret" aria-hidden="true" size={19} /></button></h3>
               <div id={`guide-panel-${guide.id}`}>
                 <AnimatePresence initial={false}>
-                  {open && <motion.div className="guide-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}><p>{guide.summary}</p></motion.div>}
+                  {open && <motion.div className="guide-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}><p><Localized en={guide.summary}/></p></motion.div>}
                 </AnimatePresence>
               </div>
             </article>

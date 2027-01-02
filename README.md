@@ -121,5 +121,6 @@ Open [http://localhost:3000](http://localhost:3000).
 - [x] Supabase authentication integration, account profiles and help centre (positive email flow awaiting verification)
 - [ ] Public SMTP, redirect settings and complete authentication acceptance
 - [ ] Core API, live catalog and data model
-- [ ] Seller studio, 3D, commerce and trust
+- [x] Seller studio and seller-owned product listing management (pilot) — [workflow & evidence](docs/seller-studio.md)
+- [ ] 3D, commerce and trust
 - [ ] Visual search, cloud deployment, testing and submission

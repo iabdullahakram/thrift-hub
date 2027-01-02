@@ -11,12 +11,12 @@ for i in {1..20}; do if curl -fsS "http://127.0.0.1:$p/" >/dev/null 2>&1 && test
 export URL="http://127.0.0.1:$p/" CDP=$(head -1 "$t/profile/DevToolsActivePort")
 node --input-type=module <<'JS'
 const tabs=await(await fetch('http://127.0.0.1:'+process.env.CDP+'/json/list')).json(),w=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>w.onopen=r);let n=0;const m=new Map();w.onmessage=e=>{let x=JSON.parse(e.data);if(m.has(x.id)){m.get(x.id)(x.result);m.delete(x.id)}};const c=(method,params={})=>new Promise(r=>{m.set(++n,r);w.send(JSON.stringify({id:n,method,params}))});const e=async expression=>{const result=await c("Runtime.evaluate",{expression,returnByValue:true});if(result.exceptionDetails)throw new Error(result.exceptionDetails.exception?.description??result.exceptionDetails.text);return result.result.value};
-const errors=[];w.addEventListener("message",event=>{const msg=JSON.parse(event.data);if(msg.method==="Runtime.exceptionThrown")errors.push(msg.params.exceptionDetails.text);if(msg.method==="Network.responseReceived"&&msg.params.response.status>=400)errors.push(msg.params.response.status+" "+msg.params.response.url)});
+const errors=[];w.addEventListener("message",event=>{const msg=JSON.parse(event.data);if(msg.method==="Runtime.exceptionThrown")errors.push(msg.params.exceptionDetails.exception?.description??msg.params.exceptionDetails.text);if(msg.method==="Network.responseReceived"&&msg.params.response.status>=400)errors.push(msg.params.response.status+" "+msg.params.response.url)});
 await c("Runtime.enable");await c("Network.enable");
-const wait=ms=>new Promise(r=>setTimeout(r,ms));let failed=false;const check=(k,v)=>{console.log(k,JSON.stringify(v));if(!v)failed=true};const click=async expression=>{await e(expression);await wait(440)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const until=async expression=>{for(let i=0;i<50;i++){if(await e(expression))return true;await wait(200)}return false};let failed=false;const check=(k,v)=>{console.log(k,JSON.stringify(v));if(!v)failed=true};const click=async expression=>{await e(expression);await wait(900)};
 
 const cards=()=>e('[...document.querySelectorAll(".catalog-grid .drop-card")].map(x=>x.id)');
-const go=async path=>{await c("Page.navigate",{url:new URL(path,process.env.URL).href});await wait(1400)};
+const go=async path=>{await c("Page.navigate",{url:new URL(path,process.env.URL).href});await wait(2500)};
 const btn=async selector=>click('document.querySelector('+JSON.stringify(selector)+').click()');
 const byText=async (sel,text)=>click('[...document.querySelectorAll('+JSON.stringify(sel)+')].find(b=>b.textContent.trim()==='+JSON.stringify(text)+').click()');
 const escape=async()=>{await c("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});await c("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});await wait(300)};
@@ -26,11 +26,11 @@ await byText(".catalog-toolbar button","New");check("four new",(await cards()).l
 await byText(".catalog-toolbar button","Pre-loved");check("four pre-loved",(await cards()).length===4);
 await byText(".catalog-toolbar button","All finds");
 await byText(".catalog-sidebar button","Tech");check("tech category",(await cards()).join(",")==="product-headphones,product-camera");
-await byText(".catalog-sidebar button","Clear all");await e('const s=document.querySelector("select[aria-label=\\\"Sort products\\\"]");s.value="price-low";s.dispatchEvent(new Event("change",{bubbles:true}))');await wait(650);
+await byText(".catalog-sidebar button","Clear all");await e('const s=document.querySelector("select[aria-label=\\\"Sort products\\\"]");s.value="price-low";s.dispatchEvent(new Event("change",{bubbles:true}))');await wait(1000);
 check("numeric sort",(await cards()).join(",")==="product-denim,product-bag,product-lamp,product-jacket,product-sneakers,product-headphones,product-chair,product-camera");
 await byText(".catalog-sidebar button","Up to PKR 7,500");check("price filter",(await cards()).length===5);
 await byText(".catalog-sidebar button","Clear all");await btn("#product-headphones .save-item");await btn(".nav-saved");check("shared saved catalog",(await cards()).join(",")==="product-headphones");
-await btn("#product-headphones .product-photo-link");await wait(650);check("product detail",await e('location.pathname==="/product/headphones"&&document.querySelector("h1").textContent==="Wireless headphones"'));
+await btn("#product-headphones .product-photo-link");await wait(1000);check("product detail",await e('location.pathname==="/product/headphones"&&document.querySelector("h1").textContent==="Wireless headphones"'));
 check("save retained",await e('document.querySelector(".detail-actions [aria-label^=Save]").getAttribute("aria-pressed")==="true"'));
 await byText(".gallery-heading button","Detail crop");check("detail crop",await e('document.querySelector(".gallery-stage").dataset.view==="detail"'));await byText(".gallery-heading button","3D concept");check("honest concept",await e('document.querySelector(".gallery-stage").dataset.view==="concept"&&document.querySelector(".gallery-note").textContent.includes("No generated mesh")'));
 await btn(".gallery-zoom");check("enlarge photo",await e('document.querySelector("#product-photo-dialog").matches(":modal")'));await escape();check("close photo",await e('!document.querySelector("#product-photo-dialog").open'));

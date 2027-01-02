@@ -84,3 +84,7 @@ Hosted Supabase Auth settings endpoint returned HTTP 200: email enabled, signup 
 Built-in SMTP is restricted to organization team addresses. Public signup is not production-ready. No claim of full security audit, accessibility conformance or localization completeness.
 
 Final sequential run: ESLint (zero warnings/errors), TypeScript and optimized production build passed. All three browser suites exited 0; each recorded zero runtime or HTTP errors on the tested flows. Account/help suite checked actual pointer-open search (four photo suggestions), generic invalid sign-in, guest access denial, form interactions, tour, help, rules, persistent Urdu and five widths across seven routes. Homepage and marketplace regressions passed, including images, catalog filters, bag/saves and reduced motion. Visually inspected desktop registration, compact homepage and mobile help. Hosted security and performance advisors returned no lints; auth.users and profiles counts both zero after rollback. Positive email E2E remains pending.
+
+## Phase 7 — Seller Studio
+
+Phase 7: hosted rollback-only listing ownership/publication and cross-account RLS checks passed. Browser smoke coverage extends guest seller redirects, live inventory, contextual catalog tour and Urdu RTL. Confirmed seller photo round-trip remains a manual acceptance gate (see [seller studio](seller-studio.md)).

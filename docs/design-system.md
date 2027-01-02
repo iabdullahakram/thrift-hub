@@ -174,3 +174,7 @@ Proposed engagement: concise editorial landing, equal pathways, curated collecti
 ## Phase 6 — Account and help composition
 
 Auth and help pages reuse forest/cream/lime/coral, Space Grotesk/Manrope and Noto Nastaliq Urdu. Radio-card selection, password reveal, form focus, progress feedback, animated topic accordions, navigation spotlight and photographic search suggestions follow reduced-motion preferences. English/Urdu core navigation, help/rules, auth fields, hero and catalog controls switch using a local locale provider and a persisted preference; Urdu uses RTL. Other language entries are disabled/coming soon. Product content and some long-form text still need translation; do not claim full localization.
+
+## Phase 7 — Seller Studio
+
+Seller workspace reuses existing theme tokens, shared controls and focus-visible states. Contextual guide uses a measured, viewport-clamped arrow panel and route-specific content. Urdu translations cover seller controls and new feedback; user content remains original.

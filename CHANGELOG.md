@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02 — Seller Studio and contextual marketplace guidance (Phase 7)
+- Added protected studio, draft creation, inventory management, original photo uploads, private owner preview, publication, unpublication and archival. Published seller listings now feed home and catalog separately from concept inventory.
+- Applied listing and private media RLS migration; seller ownership, publication readiness and upload restrictions enforced. Added rollback-only RLS checks and documented positive authenticated browser acceptance separately.
+- Replaced corner-only navigation guidance with route-sensitive, target-anchored arrow panels; expanded Urdu home, catalog, seller labels and status messages. No dependency changes or paid resources.
+
 ## 2027-01-02 — Authentication, accounts, guidance and Urdu interface (Phase 6)
 - Connected the authorized free Supabase Mumbai project. Added pinned Supabase SSR and JavaScript clients, session cookie refresh proxy, email/password registration and login, confirmation callback, password reset, server-verified profile/account page and sign-out. Buyer and seller are self-selected account preferences, not elevated privileges.
 - Applied the owner-only profile migration and verified rollback-only RLS checks; no service-role key, real customer data or paid provisioning. Hosted Auth settings confirm email registration and confirmation requirement. Public transactional email delivery and successful confirmation/password recovery need authorized inbox testing and production SMTP configuration.
