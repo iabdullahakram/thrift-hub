@@ -1,51 +1,26 @@
-"use client";
-
-import { Check, Handbag, MapPin, Sparkle } from "@phosphor-icons/react";
-import { motion } from "framer-motion";
-
+import { Localized } from "@/features/locale/localized";
+import Image from "next/image";
+import { ArrowUpRight, Scan } from "@phosphor-icons/react/dist/ssr";
 
 export function HeroVisual() {
   return (
-    <motion.div
-      className="hero-visual"
-      initial={false}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="hero-art">
-        <div className="hero-art-topline">
-          <span>OBJECTS WITH A SECOND STORY</span>
-          <span>01 / 04</span>
-        </div>
-        <div className="hero-sun" />
-        <div className="hero-art-orbit hero-art-orbit-one" />
-        <div className="hero-art-orbit hero-art-orbit-two" />
-        <div className="hero-product-mark">
-          <Handbag aria-hidden="true" size={142} weight="duotone" />
-        </div>
-        <div className="hero-art-caption">
-          <span>THE EVERYDAY ICON</span>
-          <strong>Made to be found again.</strong>
-        </div>
-        <div className="floating-score">
-          <span className="score-icon">
-            <Sparkle aria-hidden="true" size={15} weight="duotone" />
-          </span>
-          <span>
-            <small>AI CONDITION</small>
-            <strong>9.4 <i>/ 10</i></strong>
-          </span>
-          <Check aria-hidden="true" className="score-check" size={16} weight="bold" />
-        </div>
-        <div className="floating-location">
-          <MapPin aria-hidden="true" size={14} weight="fill" />
-          Lahore, PK
-        </div>
+    <div className="hero-visual">
+      <a className="hero-photo hero-photo-large" href="#product-lab" aria-label="Explore the product preview lab">
+        <Image src="/marketplace/boucle-chair.jpg" alt="Cream bouclé armchair in a warm studio setting" fill sizes="(max-width: 640px) 60vw, (max-width: 1000px) 32vw, 440px" preload className="editorial-image" />
+        <span className="hero-photo-label"><Scan size={19} aria-hidden="true" /> <Localized en="A closer look" ur="قریب سے دیکھیں"/> <ArrowUpRight size={18} aria-hidden="true" /></span>
+      </a>
+      <div className="hero-side">
+        <a className="hero-photo hero-photo-small" href="#marketplace" aria-label="Browse the new and pre-loved collections">
+          <Image src="/marketplace/leather-jacket.jpg" alt="Warm brown vintage leather jacket" fill sizes="(max-width: 640px) 34vw, 230px" className="editorial-image" />
+          <span className="hero-photo-arrow"><ArrowUpRight size={22} aria-hidden="true" /></span>
+        </a>
+        <a className="hero-editorial-link" href="#drops">
+          <span><Localized en="THE GOOD FIND EDIT" ur="منتخب اشیا"/></span>
+          <strong><Localized en="More to" ur="مزید"/><br /> <Localized en="discover." ur="دریافت کریں۔"/></strong>
+          <span className="hero-editorial-arrow"><ArrowUpRight size={24} aria-hidden="true" /></span>
+        </a>
       </div>
-      <div className="hero-visual-note">
-        <span>NOT NEW. JUST NEW TO YOU.</span>
-        <span>CURATED IN LAHORE ↗</span>
-      </div>
-    </motion.div>
+      <span className="hero-image-caption"><Localized en="Illustrative product photography \u00b7 Thrift Hub design concept" ur="نمونہ تصاویر · تھرفٹ ہب کا تصور"/></span>
+    </div>
   );
 }

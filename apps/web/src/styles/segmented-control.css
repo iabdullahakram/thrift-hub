@@ -1,0 +1,22 @@
+@layer components {
+  .ui-segmented { display: inline-flex; align-items: stretch; max-width: 100%; gap: 3px; padding: 4px; border: 1px solid var(--color-border); border-radius: 11px; background: var(--color-surface); }
+  .ui-segmented button { min-width: 0; min-height: 44px; position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; padding: 8px 13px; border-radius: 7px; color: var(--color-muted); font-size: .8125rem; font-weight: 700; cursor: pointer; transition: color var(--motion-control); }
+  .ui-segmented[data-compact="true"] { padding: 3px; gap: 2px; }
+  .ui-segmented[data-compact="true"] button { min-height: 32px; padding: 5px 9px; font-size: .75rem; }
+  .ui-segmented button[aria-pressed="true"] { color: var(--color-on-brand); }
+  .ui-segmented-indicator { position: absolute; inset: 0; background: var(--color-brand); border-radius: inherit; z-index: -1; box-shadow: 0 2px 6px #102e2515; }
+  .ui-segmented-label { display: flex; align-items: center; justify-content: center; gap: 6px; line-height: 1.25; }
+  .ui-segmented-label svg { flex-shrink: 0; }
+  .ui-segmented[data-tone="dark"] { background: color-mix(in srgb, var(--color-canvas) 9%, transparent); border-color: color-mix(in srgb, var(--color-canvas) 25%, transparent); }
+  .ui-segmented[data-tone="dark"] button { color: var(--color-canvas); }
+  .ui-segmented[data-tone="dark"] button[aria-pressed="true"] { color: var(--color-ink); }
+  .ui-segmented[data-tone="dark"] .ui-segmented-indicator { background: var(--color-highlight); }
+  .nav-category .category-indicator { position: absolute; inset-inline: 8px; inset-block-end: 0; height: 2px; background: var(--color-accent); border-radius: 999px; pointer-events: none; }
+  .nav-category > span, .nav-category > svg { position: relative; }
+  .nav-category .category-indicator { position: absolute; }
+  @media (hover: hover) and (pointer: fine) {
+    .ui-segmented:not([data-tone="dark"]) button:not([aria-pressed="true"]):hover { color: var(--color-brand); }
+    .ui-segmented[data-tone="dark"] button:not([aria-pressed="true"]):hover { color: var(--color-highlight); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ui-segmented button { transition: none; } }
+}

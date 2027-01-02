@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Suspense } from "react";
+import { LocaleProvider } from "@/features/locale/locale-provider";
+import { AccountLink, GuestAccountLink } from "@/components/layout/navigation/account-link";
+import { HomeTour } from "@/features/home/components/home-tour";
+import { Space_Grotesk, Manrope, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/layout/navigation";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { MarketplaceProvider } from "@/features/marketplace/components/marketplace-provider";
+import { MotionProvider } from "@/components/ui/motion-provider";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  weight: "variable",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: "variable",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -25,11 +33,11 @@ const notoUrdu = Noto_Nastaliq_Urdu({
 
 export const metadata: Metadata = {
   title: {
-    default: "Thrift Hub — Verified Pre-Loved Marketplace in Lahore",
+    default: "Thrift Hub — New & Pre-Loved Marketplace",
     template: "%s | Thrift Hub",
   },
   description:
-    "Buy and sell verified second-hand fashion, electronics, and essentials in Lahore with AI condition scoring and 48-hour escrow protection.",
+    "Discover new and pre-loved fashion, electronics and everyday finds on Thrift Hub, an academic marketplace prototype.",
 };
 
 export default function RootLayout({
@@ -41,10 +49,17 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${plusJakarta.variable} ${inter.variable} ${notoUrdu.variable}`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${notoUrdu.variable}`}
     >
-      <body className="min-h-screen bg-linen text-ink font-body">
-        {children}
+      <body className="min-h-screen bg-canvas text-ink">
+        <LocaleProvider><MotionProvider>
+          <MarketplaceProvider>
+            <a className="skip-link" href="#main-content">Skip to main content</a>
+            <Navbar account={<Suspense fallback={<GuestAccountLink/>}><AccountLink/></Suspense>} />
+            <main id="main-content">{children}</main>
+            <SiteFooter /><Suspense fallback={null}><HomeTour/></Suspense>
+          </MarketplaceProvider>
+        </MotionProvider></LocaleProvider>
       </body>
     </html>
   );

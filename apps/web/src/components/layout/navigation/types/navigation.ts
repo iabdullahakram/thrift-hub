@@ -6,13 +6,6 @@ export interface Locale {
   dir: "ltr" | "rtl";
 }
 
-export interface MegaSubLink {
-  label: string;
-  href: string;
-  hint: string;
-  iconName: MegaIconName;
-}
-
 export type MegaIconName =
   | "Sparkle"
   | "TShirt"
@@ -42,29 +35,12 @@ export type MegaIconName =
   | "Camera"
   | "Percent";
 
-export interface MegaFeaturedItem {
-  title: string;
-  subtitle: string;
-  price: string;
-  condition: string;
-  href: string;
-  imageUrl: string;
-}
-
 export interface MegaCategory {
   id: string;
   label: string;
   href: string;
   iconName: MegaIconName;
-  badge?: "Live" | "Offers";
-  isLive: boolean;
-  accentColor: string;
-  accentBg: string;
-  dotColor: string;
-  accentBorder: string;
   buyerTip: string;
-  subLinks: MegaSubLink[];
-  featured: MegaFeaturedItem[];
 }
 
 export interface SearchSuggestion {

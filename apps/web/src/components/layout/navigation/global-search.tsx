@@ -1,204 +1,34 @@
 "use client";
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect,useId,useRef,useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  MagnifyingGlass,
-  X,
-  Sparkle,
-  Question,
-  Tag,
-  Camera,
-} from "@phosphor-icons/react";
-import { SEARCH_SUGGESTIONS } from "./data/search-suggestions";
-import { SearchResultItem } from "./search-result-item";
-
-const PAGE_SIZE = 4;
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { MagnifyingGlass,ArrowUpRight,BookOpen,X,Sparkle,Camera } from "@phosphor-icons/react";
+import { AnimatePresence,motion,useReducedMotion } from "framer-motion";
+import { products } from "@/features/marketplace/data/sample-products";
+import { useLocale } from "@/features/locale/locale-provider";
 
 export function GlobalSearch() {
-  const [query, setQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [open, setOpen] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-
-  const inputRef = useRef<HTMLInputElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isFiltering = open && query.trim() !== debouncedQuery.trim();
-
-  // Keyboard shortcuts: Cmd/Ctrl+K to open, Escape to close
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen(true);
-        setVisibleCount(PAGE_SIZE);
-        inputRef.current?.focus();
-      } else if (e.key === "Escape") {
-        setOpen(false);
-        inputRef.current?.blur();
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Keep the result list responsive while briefly showing its loading state.
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(query), 120);
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  const filtered = useMemo(() => {
-    const q = debouncedQuery.trim().toLowerCase();
-    if (!q) return SEARCH_SUGGESTIONS;
-    return SEARCH_SUGGESTIONS.filter(
-      (item) =>
-        item.label.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.price.toLowerCase().includes(q)
-    );
-  }, [debouncedQuery]);
-
-  const visibleItems = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
-
-  return (
-    <div ref={containerRef} className="relative w-full max-w-md">
-      {/* Search Input Bar */}
-      <div
-        className={`flex items-center gap-2 rounded-lg border bg-paper/70 px-3 py-2 transition-all duration-200 ${
-          open
-            ? "border-ink bg-white shadow-sm"
-            : "border-hairline hover:border-ink/40"
-        }`}
-      >
-        <MagnifyingGlass size={17} weight="regular" className="shrink-0 text-ink-muted" />
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onFocus={() => {
-            setOpen(true);
-            setVisibleCount(PAGE_SIZE);
-          }}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setVisibleCount(PAGE_SIZE);
-          }}
-          placeholder="Search products, brands, or help..."
-          aria-label="Global search"
-          className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
-        />
-
-        {query ? (
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setVisibleCount(PAGE_SIZE);
-            }}
-            aria-label="Clear search"
-            className="cursor-pointer rounded p-0.5 text-ink-muted transition-colors hover:bg-paper hover:text-ink"
-          >
-            <X size={15} weight="bold" />
-          </button>
-        ) : (
-          <div className="hidden items-center gap-1 sm:flex">
-            <Link
-              href="/explore?visualSearch=true"
-              title="Search by image"
-              aria-label="Search by image"
-              className="cursor-pointer rounded p-1 text-ink-muted transition-colors hover:bg-paper hover:text-cobalt"
-            >
-              <Camera size={16} weight="duotone" />
-            </Link>
-            <kbd className="rounded border border-hairline bg-linen px-1.5 py-0.5 text-[10px] font-medium text-ink-muted">
-              ⌘K
-            </kbd>
-          </div>
-        )}
-      </div>
-
-      {/* Animated Results Dropdown */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.99 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute start-0 end-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-xl border border-hairline bg-linen shadow-xl"
-          >
-            {/* Quick Icon Filter Chips */}
-            <div className="flex items-center gap-1.5 border-b border-hairline px-3 py-2">
-              {[
-                { label: "AI guide", icon: Sparkle, q: "AI" },
-                { label: "Listings", icon: Tag, q: "PKR" },
-                { label: "Help", icon: Question, q: "Help" },
-              ].map(({ label, icon: Icon, q }) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => {
-                    setQuery(q);
-                    setVisibleCount(PAGE_SIZE);
-                  }}
-                  className="flex cursor-pointer items-center gap-1 rounded-md border border-hairline bg-paper/60 px-2 py-1 text-xs font-medium text-ink transition-colors duration-150 hover:border-ink hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
-                >
-                  <Icon size={13} weight="duotone" className="text-cobalt" />
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {/* Results Area */}
-            <div className="max-h-72 overflow-y-auto p-1.5">
-              {isFiltering ? (
-                <div className="space-y-1.5 p-2">
-                  {[1, 2, 3].map((n) => (
-                    <div key={n} className="h-11 animate-pulse rounded-lg bg-paper" />
-                  ))}
-                </div>
-              ) : visibleItems.length > 0 ? (
-                <ul className="space-y-0.5">
-                  {visibleItems.map((item) => (
-                    <SearchResultItem key={item.id} item={item} onSelect={() => setOpen(false)} />
-                  ))}
-                </ul>
-              ) : (
-                <p className="px-3 py-6 text-center text-sm text-ink-muted">
-                  No matches for &ldquo;{query}&rdquo;.
-                </p>
-              )}
-            </div>
-
-            {/* Pagination Footer */}
-            {hasMore && !isFiltering && (
-              <div className="border-t border-hairline bg-paper/40 px-3 py-2">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="w-full cursor-pointer rounded-md py-1 text-center text-xs font-semibold text-cobalt transition-colors hover:bg-paper"
-                >
-                  Load more ({filtered.length - visibleCount} remaining)
-                </button>
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
+ const {t}=useLocale(),router=useRouter(),reduced=useReducedMotion(),id=useId();
+ const [query,setQuery]=useState(""),[open,setOpen]=useState(false);
+ const root=useRef<HTMLDivElement>(null),input=useRef<HTMLInputElement>(null);
+ const term=query.trim().toLowerCase();
+ const results=products.filter(p=>[p.name,p.kind,p.seller,p.condition,p.price].some(v=>v.toLowerCase().includes(term))).slice(0,4);
+ const searchHref=term?"/explore?q="+encodeURIComponent(query.trim().slice(0,100)):"/explore";
+ useEffect(()=>{function key(e:KeyboardEvent){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();input.current?.focus()}else if(e.key==="Escape"){setOpen(false);input.current?.blur()}}function outside(e:PointerEvent){if(!root.current?.contains(e.target as Node))setOpen(false)}window.addEventListener("keydown",key);document.addEventListener("pointerdown",outside);return()=>{window.removeEventListener("keydown",key);document.removeEventListener("pointerdown",outside)}},[]);
+ return <div className="global-search" ref={root} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+  <form className="ui-input-shell nav-search-form" action="/explore" onSubmit={e=>{e.preventDefault();setOpen(false);input.current?.blur();router.push(searchHref)}}>
+   <MagnifyingGlass size={19} aria-hidden="true" className="text-brand"/><input ref={input} name="q" type="search" value={query} maxLength={100} placeholder={t("Find something good...")} aria-label="Global search" aria-controls={open?id:undefined} onFocus={()=>setOpen(true)} onChange={e=>{setQuery(e.target.value);setOpen(true)}}/>
+   {query?<button type="button" className="search-clear" aria-label="Clear search" onClick={()=>{setQuery("");input.current?.focus()}}><X size={18}/></button>:<kbd className="search-key">Ctrl K</kbd>}
+   <button type="submit" className="nav-search-submit" aria-label="Search marketplace"><ArrowUpRight size={22} weight="bold" aria-hidden="true"/></button>
+  </form>
+  <AnimatePresence>{open&&<motion.div id={id} className="nav-search-results search-discovery" initial={{opacity:0,y:reduced?0:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:4}} transition={{duration:reduced?0:.18}}>
+    {!term&&<div className="search-paths"><p>{t("Start with a collection","مجموعے سے آغاز کریں")}</p><div><Link href="/explore?condition=new" onClick={()=>setOpen(false)}><Sparkle size={18}/>{t("Brand new")}</Link><Link href="/explore?condition=pre-loved" onClick={()=>setOpen(false)}>{t("Pre-loved")}</Link><Link href="/help" onClick={()=>setOpen(false)}><BookOpen size={18}/>{t("Help centre")}</Link></div></div>}
+    <div className="search-results-heading"><strong>{term?t("Matching finds","ملتی جلتی اشیاء"):t("Explore sample finds","نمونہ اشیاء دیکھیں")}</strong><span>{results.length}</span></div>
+    <ul className="search-photo-list">{results.map(p=><li key={p.id}><Link href={"/product/"+p.id} onClick={()=>setOpen(false)}><span className="search-thumb"><Image src={p.image} alt="" fill sizes="52px"/></span><span><strong>{p.name}</strong><small>{t(p.kind)} · {p.condition==="new"?t("New"):t("Pre-loved")}</small></span><span className="search-result-price">PKR {p.price}<ArrowUpRight size={16}/></span></Link></li>)}</ul>
+    {!results.length&&<p className="search-no-results">{t("No matching sample listings. Try another search.","نمونہ اشیاء نہیں ملیں۔ دوبارہ تلاش کریں۔")}</p>}
+    <Link className="search-all" href={searchHref} onClick={()=>setOpen(false)}>{t("View catalog results","تمام نتائج دیکھیں")}<ArrowUpRight size={19}/></Link>
+    <div className="search-coming"><Camera size={18} aria-hidden="true"/>{t("Visual search · Coming soon","تصویر سے تلاش · جلد دستیاب")}</div>
+  </motion.div>}</AnimatePresence>
+ </div>;
 }

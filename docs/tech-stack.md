@@ -20,6 +20,18 @@
 
 Node locally: 26.14.0; CI targets 22. Align on a supported LTS in a separate tested upgrade. Do not upgrade installed versions during structural refactors.
 
+## Marketplace foundation compatibility (2027-01-02)
+
+- Next.js/React and installed motion library peer ranges are compatible; TypeScript and ESLint meet the installed Next.js ESLint configuration ranges.
+- Tailwind CSS and its active Turbopack loader both resolve to 4.3.3. The unused alternative PostCSS adapter resolves to 4.3.5 with its own matching Tailwind dependency; no integration switch or upgrade is needed for this phase.
+- Space Grotesk, Manrope and Noto Nastaliq Urdu use the existing Next.js font loader. No new packages or lockfile changes.
+- Baseline and final web lint, TypeScript and production build passed (exit 0) on the existing branch. Final production output contains the existing static routes and self-hosted font assets.
+- Headless Chrome smoke test of the production homepage: 320, 390, 768, 1024 and 1440 px had no page-level horizontal overflow after compacting the narrow navbar; Urdu selection set `lang="ur"`, `dir="rtl"` and the Urdu font with no overflow at 320 px. No new test dependencies.
+
+- Shared UI phase uses native HTML controls/dialog, React deferred rendering and existing Framer Motion; no new packages. Baseline functionality, responsive smoke checks and interaction tests are recorded in [design system](design-system.md).
+
+- Phase 4 uses Next Image with local concept JPEGs, existing Framer Motion layout transitions and browser-native storage/dialog/scroll APIs. Repeatable local Chrome CDP smoke script requires no additional JS dependencies. No package or lockfile changes.
+
 ## Proposed libraries — install at the relevant milestone
 
 | Area | Preferred candidate | Why |
@@ -53,3 +65,15 @@ Node locally: 26.14.0; CI targets 22. Align on a supported LTS in a separate tes
 4. Update this table with resolved versions and actual results.
 
 No new dependencies installed in the restructuring phase. Proposed libraries are not yet selected/version-pinned or implemented.
+
+## Phase 5 frontend implementation
+
+Existing Next.js App Router static route generation (eight sample product IDs), React client context for visit-only state, URLSearchParams for shareable filters, Framer Motion for selected/navigation transitions and Next Image for local media. No new dependencies or lockfile modifications. Backend catalog queries, authentication, persistent cart/wishlist, actual model rendering and checkout remain separate integrations.
+
+## Phase 6 authentication and UI
+
+Pinned @supabase/ssr 0.12.7 and @supabase/supabase-js 2.121.0; lockfile updated. Existing Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3 and Framer Motion unchanged. Existing ESLint 10 vs compatibility ranges in eslint-plugin-import/jsx-a11y/react is still reported by pnpm peers check; lint, type-check and build run successfully. Supabase Postgres 17 free project (ap-south-1); authenticated RLS profile table. No service-role or secret key is required. No additional animation or i18n package.
+
+## Phase 7 — Seller Studio
+
+Phase 7 uses existing Next.js, Supabase PostgreSQL, Storage and SSR client, and Framer Motion; no new dependencies.

@@ -1,4 +1,5 @@
 "use client";
+import { Localized } from "@/features/locale/localized";
 
 import { ClockCountdown, ShieldCheck } from "@phosphor-icons/react";
 import { trustSteps } from "../data/trust-steps";
@@ -10,14 +11,13 @@ export function TrustSection() {
       <div className="trust-heading">
         <p className="eyebrow">
           <span className="eyebrow-line" />
-          LESS GUESSWORK. MORE GOOD.
+          <Localized en="LESS GUESSWORK. MORE GOOD." ur="کم اندازے، زیادہ اعتماد۔"/>
         </p>
         <h2 id="trust-title">
-          Trust is part of <em>the find.</em>
+          <Localized en="Trust is part of" ur="اعتماد خریداری کا"/> <em><Localized en="the find." ur="حصہ ہے۔"/></em>
         </h2>
         <p className="trust-intro">
-          Thoughtful tools at every step, so the only surprise is how much you
-          love it.
+          <Localized en="Planned marketplace tools for clearer condition details, offers and test payments." ur="حالت کی تفصیلات، پیشکشوں اور آزمائشی ادائیگیوں کے مجوزہ اختیارات۔"/>
         </p>
       </div>
       <div className="trust-steps">
@@ -33,7 +33,7 @@ export function TrustSection() {
           weight="duotone"
         />
         <span className="ps-1 pe-1">
-          Payment is released only after the handover is confirmed.
+          <Localized en="Sandbox payment and handover features are planned, not live." ur="آزمائشی ادائیگی اور حوالگی ابھی مجوزہ ہیں۔"/>
         </span>
         <ClockCountdown aria-hidden="true" size={16} weight="regular" />
       </div>

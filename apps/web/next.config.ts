@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.111"],
   cacheComponents: true,
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],

@@ -8,16 +8,11 @@ import { MegaDropdown } from "./mega-dropdown";
 
 export function MegaMenu() {
   const [activeId, setActiveId] = useState<string | null>(null);
-  const activeCategory = MEGA_CATEGORIES.find((category) => category.id === activeId);
   return (
-    <nav
-      aria-label="Product categories"
-      onMouseLeave={() => setActiveId(null)}
-      className="relative border-t border-hairline/80 bg-linen/95 backdrop-blur-md"
-    >
+    <nav aria-label="Product categories" id="nav-category-target" className="market-category-nav" onMouseLeave={() => setActiveId(null)} onKeyDown={(event) => { if (event.key === "Escape") setActiveId(null); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActiveId(null); }}>
       <DesktopCategoryStrip activeId={activeId} setActiveId={setActiveId} />
       <MobileCategoryGrid />
-      <MegaDropdown activeCategory={activeCategory} setActiveId={setActiveId} />
+      <MegaDropdown activeCategory={MEGA_CATEGORIES.find((category) => category.id === activeId)} setActiveId={setActiveId} />
     </nav>
   );
 }

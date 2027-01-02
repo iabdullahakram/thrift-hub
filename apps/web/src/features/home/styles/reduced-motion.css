@@ -1,8 +1,9 @@
 @media (prefers-reduced-motion: reduce) {
-  .drop-card,
-  .button-primary,
-  .button-secondary,
-  .button-dark {
-    transition: none;
-  }
+  .hero-photo-label svg, .hero-photo-arrow svg, .hero-editorial-arrow svg,
+  .hero-editorial-link, .collection-tile, .collection-action svg, .product-image,
+  .product-lab-link, .guide-item, .guide-caret, .tour-progress span, .footer-links a,
+  .footer-back { transition: none; }
+  .hero-photo:hover .hero-photo-label > svg:last-child,
+  .hero-photo:hover .hero-photo-arrow svg, .hero-editorial-link:hover .hero-editorial-arrow svg,
+  .collection-tile:hover, .collection-tile:active, .collection-tile:hover .collection-action svg { transform: none; }
 }
