@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode, quote, urlparse
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError, URLError
 from uuid import UUID
 
 from .pipelines.glb import inspect_glb, MAX_BYTES
@@ -26,9 +27,11 @@ class Backend:
     def __init__(self):
         self.url = os.environ["SUPABASE_URL"].rstrip("/")
         parsed = urlparse(self.url)
-        if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".supabase.co") or parsed.path:
+        if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".supabase.co") or parsed.path or parsed.query or parsed.fragment or parsed.username or parsed.password or parsed.port:
             raise ValueError("Expected hosted Supabase HTTPS URL")
-        self.key = os.environ["SUPABASE_WORKER_SECRET"]
+        self.key = os.environ["SUPABASE_WORKER_SECRET"].strip()
+        if not self.key.startswith(("sb_secret_", "eyJ")):
+            raise ValueError("Expected a backend worker secret")
         self.headers = {"apikey": self.key}
         if self.key.startswith("eyJ"):
             self.headers["Authorization"] = "Bearer " + self.key
@@ -61,6 +64,41 @@ class Backend:
 
     def remove(self, path):
         self.call("DELETE", "/storage/v1/object/listing-models", json.dumps({"prefixes":[path]}).encode())
+
+
+def backend_error(exc):
+    if isinstance(exc, HTTPError):
+        if exc.code == 401:
+            return "Supabase: HTTP 401. Check the complete active backend secret for this exact project."
+        if exc.code == 403:
+            return "Supabase: HTTP 403. Check backend permissions."
+        return f"Supabase: HTTP {exc.code}. Try again after checking service availability."
+    if isinstance(exc, (KeyError, ValueError)):
+        return "Supabase: check SUPABASE_URL and SUPABASE_WORKER_SECRET."
+    return "Supabase: network connection failed."
+
+
+def check_credentials():
+    """Read-only checks; do not claim jobs or invoke GPU inference."""
+    ok = True
+    try:
+        rows = Backend().rows("listing_3d_jobs", {"select":"id","status":"eq.queued","consent":"eq.true","limit":"1"})
+        print("Supabase: connected; " + ("queued job available." if rows else "no queued jobs."))
+    except (HTTPError, URLError, KeyError, ValueError, OSError) as exc:
+        print(backend_error(exc), file=sys.stderr)
+        ok = False
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        print("Hugging Face: HF_TOKEN is missing.", file=sys.stderr)
+        return False
+    try:
+        from huggingface_hub import HfApi
+        HfApi(endpoint="https://huggingface.co").whoami(token=token)
+        print("Hugging Face: identity verified (GPU availability not tested).")
+    except Exception:
+        print("Hugging Face: token verification failed; check token, connection and installed dependencies.", file=sys.stderr)
+        ok = False
+    return ok
 
 
 def run(args):
@@ -134,7 +172,12 @@ def main():
     parser.add_argument("--import-glb", help="Operator-reviewed actual provider export for the exact consented source")
     parser.add_argument("--provider", choices=["sf3d","instantmesh"], default="sf3d")
     parser.add_argument("--validate", help="Inspect a local GLB without contacting any service")
+    parser.add_argument("--check", action="store_true", help="Check Supabase and Hugging Face credentials without claiming jobs")
     args = parser.parse_args()
+    if args.check:
+        if args.validate or args.import_glb or args.job:
+            parser.error("--check cannot be combined with job or model options")
+        raise SystemExit(0 if check_credentials() else 1)
     if args.validate:
         print(inspect_glb(Path(args.validate)))
         return
@@ -142,7 +185,11 @@ def main():
         parser.error("--import-glb requires --job")
     if args.provider != "sf3d" and not args.import_glb:
         parser.error("InstantMesh is manual import only")
-    run(args)
+    try:
+        run(args)
+    except (HTTPError, URLError, KeyError, OSError) as exc:
+        print(backend_error(exc), file=sys.stderr)
+        raise SystemExit(1) from None
 
 if __name__ == "__main__":
     main()

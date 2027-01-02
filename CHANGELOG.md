@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 — AI worker credential diagnostics
+- Added hidden-input read-only checks for Supabase job-table access and Hugging Face identity, plus sanitized gateway errors. No job is claimed and no inference quota is consumed by the check; live credentials and fresh reconstruction still require local verification.
+
 ## 2027-01-02 — Restore approved session-gated navigation
 - Restored the approved upper navbar styling on guest, auth and account pages; only the original lower mega-category bar is conditionally mounted after a server-verified, email-confirmed login. Updated contextual guidance and guest regression checks. No other interface or feature changes.
 

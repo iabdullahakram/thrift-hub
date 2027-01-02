@@ -12,10 +12,13 @@ python3 -m venv ~/.venvs/thrift-hub-ai
 source ~/.venvs/thrift-hub-ai/bin/activate
 python -m pip install -r services/ai-worker/requirements-sf3d.lock
 python -m pip install --no-deps -e ./services/ai-worker
+python services/ai-worker/scripts/run_local.py --check
 python services/ai-worker/scripts/run_local.py
 ```
 
 Use a backend secret from your existing project's API Keys dashboard, never the public key or a Next.js variable. Use a least-privilege HF read token from https://huggingface.co/settings/tokens on a free account without paid credits. The shell-independent launcher prompts with Python getpass; enter replacement secrets locally only. Never paste secrets into chat, shell commands, commits or screenshots. If a credential is exposed, revoke it and create a replacement before running the worker. The launcher passes secrets only to the child process and does not save them in files or history. Do not automate paid calls or rotate accounts to bypass limits.
+
+The read-only `--check` verifies the hosted Supabase job table and Hugging Face account identity independently. It does not claim a job, call an inference provider or verify GPU availability. A Supabase HTTP 401 means the gateway rejected authentication: copy the complete active secret from the correct project API Keys page. A successful check with no queued jobs is normal; queue a consented seller listing first.
 
 For a permitted actual GLB export from the exact consented job image, use:
 ```bash

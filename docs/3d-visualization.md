@@ -35,3 +35,7 @@ Stable Fast 3D is the initial automated adapter, using the inspected public Spac
 - Supabase security advisor: no lints; performance advisor flags overlapping read policies and a not-yet-used queue index (expected with an empty operational queue; revisit at scale).
 - Local-only viewer smoke script: `bash apps/web/tests/viewer-smoke.sh /path/to/permissioned-research.glb` creates and removes a temporary fixture route and asset. Do not publish the fixture.
 - No commercial accuracy benchmark or physical-device performance claim. Original photos and 2D publication remain available regardless of job state.
+
+### Local credential preflight
+
+Run `python services/ai-worker/scripts/run_local.py --check` inside the installed worker virtual environment before starting a job. Enter fresh credentials at the hidden prompts. The check confirms read-only queue access and Hugging Face identity separately, with no GPU call. A 401 requires checking the active secret in the matching hosted project; do not weaken RLS or store the secret in Git. Successful credentials do not guarantee free GPU access.
