@@ -1,17 +1,26 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 type Locale = "EN" | "UR";
-type Context = { locale: Locale; setLocale: (locale: Locale) => void; t: (english: string, urdu?: string) => string };
-const LocaleContext = createContext<Context>({locale:"EN",setLocale:()=>{},t:(en)=>en});
-export function LocaleProvider({children}:{children:ReactNode}) {
-  const [locale,setValue]=useState<Locale>("EN");
-  useEffect(()=>{const frame=requestAnimationFrame(()=>{try{if(localStorage.getItem("thrift-hub:locale")==="UR")setValue("UR");}catch{}});return()=>cancelAnimationFrame(frame)},[]);
-  useEffect(()=>{document.documentElement.lang=locale==="UR"?"ur":"en";document.documentElement.dir=locale==="UR"?"rtl":"ltr";},[locale]);
-  function setLocale(value:Locale){setValue(value);try{localStorage.setItem("thrift-hub:locale",value)}catch{}}
-  const t=(en:string,ur?:string)=>locale==="UR"?(ur??translations[en]??en):en;
-  return <LocaleContext.Provider value={{locale,setLocale,t}}>{children}</LocaleContext.Provider>;
+let currentLocale:Locale="EN";
+const listeners=new Set<()=>void>();
+function subscribe(listener:()=>void){listeners.add(listener);return()=>{listeners.delete(listener)};}
+function getSnapshot(){return currentLocale;}
+function getServerSnapshot():Locale{return "EN";}
+function setLocale(value:Locale){
+ currentLocale=value;
+ try{localStorage.setItem("thrift-hub:locale",value)}catch{}
+ listeners.forEach(listener=>listener());
 }
-export const useLocale=()=>useContext(LocaleContext);
+export function useLocale(){
+ const locale=useSyncExternalStore(subscribe,getSnapshot,getServerSnapshot);
+ return {locale,setLocale,t:(en:string,ur?:string)=>locale==="UR"?(ur??translations[en]??en):en};
+}
+export function LocaleProvider({children}:{children:ReactNode}){
+ const {locale}=useLocale();
+ useEffect(()=>{try{if(localStorage.getItem("thrift-hub:locale")==="UR")setLocale("UR");}catch{}},[]);
+ useEffect(()=>{document.documentElement.lang=locale==="UR"?"ur":"en";document.documentElement.dir=locale==="UR"?"rtl":"ltr";},[locale]);
+ return children;
+}
 const translations:Record<string,string>={
 "Sign in with a verified seller account to continue.":"آگے بڑھنے کے لیے تصدیق شدہ فروخت کنندہ اکاؤنٹ سے سائن اِن کریں۔","Check the listing details and try again.":"تفصیلات چیک کر کے دوبارہ کوشش کریں۔","The listing could not be updated. Refresh and try again.":"شے اپ ڈیٹ نہیں ہو سکی۔ تازہ کر کے دوبارہ کوشش کریں۔","Restore the archived listing to a draft before editing.":"ترمیم سے پہلے محفوظ شے کو مسودہ بنائیں۔","Listing details saved.":"شے کی تفصیلات محفوظ ہو گئیں۔","Add a photo, meaningful description and condition report before publishing.":"اشاعت سے پہلے تصویر، مکمل تفصیل اور حالت کی رپورٹ شامل کریں۔","One or more photos are unavailable. Upload the original photos again.":"کچھ تصاویر دستیاب نہیں۔ اصل تصاویر دوبارہ اپ لوڈ کریں۔","Listing published to the marketplace.":"شے مارکیٹ میں شائع ہو گئی۔","Listing archived and hidden from the marketplace.":"شے محفوظ کر کے مارکیٹ سے چھپا دی گئی۔","Listing is now a private draft.":"شے اب نجی مسودہ ہے۔","Choose a JPEG, PNG or WebP photo up to 3 MB.":"تین ایم بی تک کی جے پی ای جی، پی این جی یا ویب پی تصویر منتخب کریں۔","Choose a valid JPEG, PNG or WebP photo up to 3 MB.":"درست تصویر منتخب کریں، زیادہ سے زیادہ تین ایم بی۔","Photo upload failed. Try a smaller original photo.":"تصویر اپ لوڈ نہیں ہوئی، چھوٹی اصل تصویر آزمائیں۔","Photo uploaded.":"تصویر اپ لوڈ ہو گئی۔","Unpublish the listing before removing its last photo.":"آخری تصویر ہٹانے سے پہلے شے کی اشاعت واپس لیں۔","Photo removed from listing. Private storage cleanup is pending.":"تصویر ہٹا دی گئی؛ نجی اسٹوریج کی صفائی باقی ہے۔","Photo removed.":"تصویر ہٹا دی گئی۔",
 
