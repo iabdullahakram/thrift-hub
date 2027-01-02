@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-02 — Restore approved session-gated navigation
+- Restored the approved upper navbar styling on guest, auth and account pages; only the original lower mega-category bar is conditionally mounted after a server-verified, email-confirmed login. Updated contextual guidance and guest regression checks. No other interface or feature changes.
+
 ## 2027-01-02 — Compact navigation and credential setup refinement
 - Replaced the permanent category rail with a compact toolbar and accessible category drawer. Session-verified navigation distinguishes real account commerce from the guest sample experience; auth screens prioritize forms and translated titles. Converted existing brand artwork into a multi-size favicon.
 - Verified hosted email OTP template and saved branded subject. Replaced Bash-specific secret prompts with a shell-independent local worker launcher; actual email delivery and fresh reconstruction remain pending.

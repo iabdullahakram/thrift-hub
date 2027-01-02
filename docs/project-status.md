@@ -1,5 +1,5 @@
 # Thrift Hub — project status
-Updated 2027-01-02. Implementation progress is not the same as production readiness.
+Updated 2027-01-02. Implementation progress is not the same as production readiness. The approved upper navbar is retained for all visitors; lower mega-category navigation requires a verified login.
 
 | Phase | Delivered | Remaining validation |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 "use client";
 
-import { type Dispatch, type SetStateAction } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { ArrowUpRight, Compass, Heart, House, Question, Storefront, X, ShoppingBag, Package } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useLocale } from "@/features/locale/locale-provider";
@@ -11,6 +11,12 @@ import { ICON_MAP } from "./data/category-icons";
 
 export function MobileDrawer({ mobileOpen, setMobileOpen, authenticated }: { mobileOpen: boolean; setMobileOpen: Dispatch<SetStateAction<boolean>>; authenticated: boolean }) {
   const {t}=useLocale();
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1150px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [setMobileOpen]);
   const close = () => setMobileOpen(false);
   return (
     <Dialog id="mobile-menu" open={mobileOpen} onOpenChange={setMobileOpen} placement="drawer" labelledBy="mobile-menu-title">
